@@ -2,11 +2,11 @@
 
 Ask questions about US flights in plain English or French, and get a written answer, a table or a chart. You can see the SQL and every step that led to it.
 
-Everything runs on your own machine: a local 14B model, a PostgreSQL database and a small web app. No paid API.
+Everything runs on your own machine: a local 14B model, a PostgreSQL database and a small web app.
 
 ![A follow-up question answered with a bar chart, with the trace panel open](docs/screenshot.png)
 
-*A follow-up question in French ("same thing, but as a bar chart"). The panel on the right shows how the message was rewritten, the SQL that ran, and the time spent in each step.*
+*A follow-up question about the number of flights per airline. The panel on the right shows how the message was rewritten, the SQL that ran, and the time spent in each step.*
 
 ## What it does
 
@@ -19,7 +19,7 @@ Everything runs on your own machine: a local 14B model, a PostgreSQL database an
 
 ## How it works
 
-It is a workflow, not an autonomous agent. The code decides the order of the steps and the model fills in each one:
+It is a workflow. The code decides the order of the steps and the model fills in each one:
 
 1. **Plan**: split the message into separate questions if needed.
 2. **Memory**: rewrite a follow-up as a standalone question.
@@ -52,7 +52,7 @@ Each part has its own set of test cases, in [eval/](eval/). These are the latest
 | Format | text, table or chart | 33 / 33 |
 | Charts | the chart fits the question | 20 / 20 |
 
-**These are development scores.** I used these sets to improve the system, so expect lower results on new questions. A separate set of 20 questions, `eval/heldout.json`, has never been run and will be used once for a final number.
+**These are development scores.** I used these sets to improve the system, so expect lower results on new questions. A separate set of 20 questions, `eval/heldout.json`, will be used once for a final number.
 
 The sets were also used to decide what to keep. For example, matching names to database values took the SQL score from 42 to 47 out of 52, on an earlier version of the set.
 
