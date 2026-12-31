@@ -1,0 +1,46 @@
+{
+ "model": "qwen2.5-coder:14b",
+ "label": "derived_norule",
+ "records": [
+  {
+   "id": 45,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [
+    "temporal"
+   ],
+   "question": "What is the average arrival delay for flights scheduled to leave after 6 PM on weekdays?",
+   "sql": "SELECT ROUND(AVG(arr_delay_minutes), 1) AS avg_arrival_delay\nFROM flights\nWHERE dep_hour > 18 AND NOT is_weekend AND NOT cancelled;",
+   "attempts": 1,
+   "status": "wrong",
+   "seconds": 4.8
+  },
+  {
+   "id": 49,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [
+    "temporal",
+    "entity"
+   ],
+   "question": "What is the busiest day of the week for departures from Denver?",
+   "sql": "SELECT day_name, COUNT(*) AS departure_count\nFROM flights WHERE origin = 'DEN' AND NOT cancelled\nGROUP BY day_name ORDER BY departure_count DESC LIMIT 1;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.9
+  },
+  {
+   "id": 52,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [
+    "temporal"
+   ],
+   "question": "At which hour of the day are the most flights scheduled to depart?",
+   "sql": "SELECT dep_hour, COUNT(*) AS flight_count\nFROM flights WHERE NOT cancelled\nGROUP BY dep_hour ORDER BY flight_count DESC LIMIT 1;",
+   "attempts": 1,
+   "status": "wrong",
+   "seconds": 1.7
+  }
+ ]
+}

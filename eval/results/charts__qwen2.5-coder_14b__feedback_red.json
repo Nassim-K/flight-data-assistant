@@ -1,0 +1,92 @@
+{
+ "model": "qwen2.5-coder:14b",
+ "label": "feedback_red",
+ "records": [
+  {
+   "id": 17,
+   "question": "Quels sont les retards en pourcent de toutes les compagnies en fonction des jours ?",
+   "attempts": 2,
+   "status": "wrong",
+   "reason": "mark ['bar'] not in ['line']",
+   "spec": {
+    "title": "Percentage of delays by airline per day",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "day_name",
+      "type": "nominal",
+      "title": "Day of the week"
+     },
+     "y": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Percentage of delays"
+     },
+     "tooltip": [
+      {
+       "field": "name",
+       "type": "nominal",
+       "title": "Airline"
+      }
+     ]
+    }
+   },
+   "seconds": 10.3
+  },
+  {
+   "id": 18,
+   "question": "fais un graphique des compagnies les plus busy en fonction des jours de la semaine",
+   "attempts": 1,
+   "status": "wrong",
+   "reason": "mark ['bar'] not in ['line']",
+   "spec": {
+    "title": "Busiest airlines by day of the week",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Number of flights"
+     },
+     "y": {
+      "field": "name",
+      "type": "nominal",
+      "title": "Airline"
+     },
+     "color": {
+      "field": "day_name",
+      "type": "nominal",
+      "title": "Day of the week"
+     }
+    }
+   },
+   "seconds": 4.8
+  },
+  {
+   "id": 19,
+   "question": "fais un camembert représentatif de la part de marché de toutes les compagnies en terme de nombre de vols",
+   "attempts": 2,
+   "status": "wrong",
+   "reason": "channels {'theta': 'flight_count'} do not match {'theta': 'flight_count', 'color': 'name'}",
+   "spec": {
+    "title": "Market share of airlines by flight count",
+    "mark": "arc",
+    "encoding": {
+     "theta": {
+      "field": "flight_count",
+      "type": "quantitative",
+      "title": "Number of flights"
+     },
+     "tooltip": [
+      {
+       "field": "name",
+       "type": "nominal",
+       "title": "Airline"
+      }
+     ]
+    }
+   },
+   "seconds": 7.0
+  }
+ ]
+}

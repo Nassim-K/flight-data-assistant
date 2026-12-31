@@ -1,0 +1,150 @@
+{
+ "model": "qwen2.5-coder:14b",
+ "memory": "rewrite_state",
+ "records": [
+  {
+   "id": 1,
+   "kind": "swap entity, keep constraints",
+   "final": "what about United instead?",
+   "sql": "SELECT COUNT(*) AS delayed_flights\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE a.name = 'United Airlines' AND f.is_weekend AND f.arr_delay_minutes >= 15 AND NOT f.cancelled;",
+   "understood_as": "How many of United's weekend flights were delayed by 15 minutes or more?",
+   "status": "correct",
+   "seconds": 9.8
+  },
+  {
+   "id": 2,
+   "kind": "change one constraint after a swap",
+   "final": "and on weekdays instead?",
+   "sql": "SELECT COUNT(*) AS delayed_flights\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE a.name = 'United Airlines' AND f.is_weekend = FALSE AND f.arr_delay_minutes >= 15 AND NOT f.cancelled;",
+   "understood_as": "How many of United's weekday flights were delayed by 15 minutes or more?",
+   "status": "correct",
+   "seconds": 6.0
+  },
+  {
+   "id": 3,
+   "kind": "use a value from the answer",
+   "final": "and how many of those flights were delayed by 15 minutes or more?",
+   "sql": "SELECT COUNT(*) AS delayed_flights\nFROM flights WHERE origin = 'DFW' AND arr_delay_minutes >= 15 AND NOT cancelled;",
+   "understood_as": "How many flights from Dallas Fort Worth International Airport were delayed by 15 minutes or more?",
+   "status": "correct",
+   "seconds": 5.5
+  },
+  {
+   "id": 4,
+   "kind": "swap entity",
+   "final": "Et pour United ?",
+   "sql": "SELECT ROUND(AVG(arr_delay_minutes), 1) AS avg_arrival_delay\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE a.name = 'United Airlines' AND NOT cancelled;",
+   "understood_as": "Quel est le retard moyen à l'arrivée de United ?",
+   "status": "correct",
+   "seconds": 4.6
+  },
+  {
+   "id": 5,
+   "kind": "pronoun",
+   "final": "Et quelle est la distance moyenne de ses vols ?",
+   "sql": "SELECT ROUND(AVG(distance_miles), 1) AS avg_distance_miles\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE a.name = 'Southwest Airlines';",
+   "understood_as": "Quelle est la distance moyenne des vols de Southwest Airlines ?",
+   "status": "correct",
+   "seconds": 5.1
+  },
+  {
+   "id": 6,
+   "kind": "topic switch",
+   "final": "Quel est le retard moyen au départ de Seattle ?",
+   "sql": "SELECT ROUND(AVG(dep_delay_minutes), 1) AS avg_departure_delay\nFROM flights WHERE origin = 'SEA' AND NOT cancelled;",
+   "understood_as": "Quel est le retard moyen au départ de Seattle ?",
+   "status": "correct",
+   "seconds": 4.2
+  },
+  {
+   "id": 7,
+   "kind": "add a constraint three times",
+   "final": "et seulement les annulés ?",
+   "sql": "SELECT COUNT(*) AS cancelled_flights\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE f.origin = 'DEN' AND a.name = 'United Airlines' AND f.cancelled;",
+   "understood_as": "Combien de vols United partent de Denver le matin et sont-ils annulés ?",
+   "status": "wrong",
+   "seconds": 5.7
+  },
+  {
+   "id": 8,
+   "kind": "remove a constraint",
+   "final": "ok, and without the weekend restriction?",
+   "sql": "SELECT COUNT(*) AS delayed_flights\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE a.name = 'Delta Air Lines' AND f.arr_delay_minutes >= 15 AND NOT f.cancelled;",
+   "understood_as": "How many Delta flights were delayed by 15 minutes or more?",
+   "status": "correct",
+   "seconds": 5.5
+  },
+  {
+   "id": 9,
+   "kind": "swap entity (airport)",
+   "final": "And at Chicago O'Hare?",
+   "sql": "SELECT ROUND(AVG(dep_delay_minutes), 1) AS avg_departure_delay\nFROM flights WHERE origin = 'ORD' AND NOT cancelled;",
+   "understood_as": "What is the average departure delay at Chicago O'Hare?",
+   "status": "correct",
+   "seconds": 4.1
+  },
+  {
+   "id": 10,
+   "kind": "pronoun + language switch",
+   "final": "Et le taux d'annulation de cette compagnie ?",
+   "sql": "SELECT ROUND(SUM(CAST(cancelled AS INTEGER)) * 100.0 / COUNT(*), 1) AS cancellation_rate\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE a.name = 'Southwest Airlines';",
+   "understood_as": "Quel est le taux d'annulation de Southwest Airlines ?",
+   "status": "correct",
+   "seconds": 7.9
+  },
+  {
+   "id": 11,
+   "kind": "positional reference",
+   "final": "How many of the second one's flights were cancelled?",
+   "sql": "SELECT COUNT(*) AS cancelled_flights\nFROM flights WHERE origin = 'DEN' AND cancelled;",
+   "understood_as": "How many flights departing from Denver International Airport were cancelled?",
+   "status": "correct",
+   "seconds": 4.9
+  },
+  {
+   "id": 12,
+   "kind": "topic switch after a chain",
+   "final": "What is the longest flight distance in miles?",
+   "sql": "SELECT MAX(distance_miles) AS longest_flight_distance\nFROM flights;",
+   "understood_as": "What is the longest flight distance in miles?",
+   "status": "correct",
+   "seconds": 4.2
+  },
+  {
+   "id": 13,
+   "kind": "refine previous chart",
+   "final": "réduis moi ce camembert aux vols entre le 15 et le 20 janvier",
+   "sql": "SELECT a.name, COUNT(*) AS flight_count\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE f.flight_date BETWEEN '2025-01-15' AND '2025-01-20' AND NOT cancelled\nGROUP BY a.name;",
+   "understood_as": "Fais un camembert représentatif de la part de marché de toutes les compagnies en termes de nombre de vols entre le 15 et le 20 janvier.",
+   "status": "correct",
+   "seconds": 7.6
+  },
+  {
+   "id": 14,
+   "kind": "topic switch after a refinement (no leaked dates)",
+   "final": "il y a plus de vol le matin ou l'aprem a dallas?",
+   "sql": "SELECT \n    (CASE WHEN dep_hour < 12 THEN 'Morning' ELSE 'Afternoon' END) AS time_of_day, \n    COUNT(*) AS flight_count\nFROM flights \nWHERE origin IN ('DAL', 'DFW') AND NOT cancelled\nGROUP BY time_of_day\nORDER BY flight_count DESC;",
+   "understood_as": "Il y a plus de vols le matin ou l'après-midi à Dallas ?",
+   "status": "correct",
+   "seconds": 7.4
+  },
+  {
+   "id": 15,
+   "kind": "same comparison, other city",
+   "final": "et a chicago?",
+   "sql": "SELECT \n    CASE \n        WHEN dep_hour < 12 THEN 'Morning'\n        ELSE 'Afternoon'\n    END AS time_of_day,\n    COUNT(*) AS flight_count\nFROM flights\nWHERE origin IN ('ORD', 'MDW', 'RFD') AND NOT cancelled\nGROUP BY time_of_day\nORDER BY flight_count DESC;",
+   "understood_as": "Il y a plus de vols le matin ou l'après-midi à Chicago ?",
+   "status": "correct",
+   "seconds": 6.1
+  },
+  {
+   "id": 16,
+   "kind": "swap the grouped dimension",
+   "final": "Ok et entre aeroports?",
+   "sql": "SELECT a.name, \n       ROUND((SUM(CASE WHEN f.arr_delay_minutes >= 15 THEN 1 ELSE 0 END) * 100.0 / COUNT(*)), 2) AS delayed_percentage\nFROM flights f\nJOIN airports a ON a.iata_code = f.dest\nGROUP BY a.name;",
+   "understood_as": "Quel est le pourcentage de vols retardés de chaque aéroport ?",
+   "status": "wrong",
+   "seconds": 5.8
+  }
+ ]
+}

@@ -1,0 +1,445 @@
+{
+ "model": "qwen2.5-coder:14b",
+ "label": "after_feedback_fix",
+ "records": [
+  {
+   "id": 1,
+   "question": "How did the number of flights change over January?",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Number of flights in January",
+    "mark": "line",
+    "encoding": {
+     "x": {
+      "field": "flight_date",
+      "type": "temporal",
+      "title": "Date"
+     },
+     "y": {
+      "field": "flights",
+      "type": "quantitative",
+      "title": "Number of flights"
+     }
+    }
+   },
+   "seconds": 5.3
+  },
+  {
+   "id": 2,
+   "question": "How did cancellations evolve each day for Delta, United and American?",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Cancellations per day for Delta, United, and American Airlines",
+    "mark": {
+     "type": "line",
+     "point": true
+    },
+    "encoding": {
+     "x": {
+      "field": "flight_date",
+      "type": "temporal",
+      "title": "Date"
+     },
+     "y": {
+      "field": "cancelled_flights",
+      "type": "quantitative",
+      "title": "Cancelled flights"
+     },
+     "color": {
+      "field": "airline",
+      "type": "nominal",
+      "title": "Airline"
+     }
+    }
+   },
+   "seconds": 5.4
+  },
+  {
+   "id": 3,
+   "question": "Which airlines are the least punctual?",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Least punctual airlines",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "avg_arrival_delay",
+      "type": "quantitative",
+      "title": "Average Arrival Delay (min)"
+     },
+     "y": {
+      "field": "airline",
+      "type": "nominal",
+      "sort": "-x",
+      "title": "Airline"
+     }
+    }
+   },
+   "seconds": 3.8
+  },
+  {
+   "id": 4,
+   "question": "Compare the 10 busiest departure airports",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Top 10 busiest departure airports",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "departures",
+      "type": "quantitative",
+      "title": "Departures"
+     },
+     "y": {
+      "field": "airport",
+      "type": "nominal",
+      "sort": "-x",
+      "title": "Airport"
+     }
+    }
+   },
+   "seconds": 3.7
+  },
+  {
+   "id": 5,
+   "question": "When during the day do most flights depart?",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Flights departing by hour",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "hour",
+      "type": "quantitative",
+      "title": "Hour of the day"
+     },
+     "y": {
+      "field": "flights",
+      "type": "quantitative",
+      "title": "Number of flights"
+     }
+    }
+   },
+   "seconds": 3.5
+  },
+  {
+   "id": 6,
+   "question": "Why do flights get cancelled?",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Reasons for flight cancellations",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "cancelled_flights",
+      "type": "quantitative",
+      "title": "Cancelled flights"
+     },
+     "y": {
+      "field": "cause",
+      "type": "nominal",
+      "title": "Cancellation cause"
+     }
+    }
+   },
+   "seconds": 3.5
+  },
+  {
+   "id": 7,
+   "question": "Is there a link between distance and delay on the busiest routes?",
+   "attempts": 2,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Link between distance and delay on the busiest routes",
+    "mark": "point",
+    "encoding": {
+     "x": {
+      "field": "distance",
+      "type": "quantitative",
+      "title": "Distance (miles)"
+     },
+     "y": {
+      "field": "avg_delay",
+      "type": "quantitative",
+      "title": "Average delay (min)"
+     },
+     "tooltip": [
+      {
+       "field": "route",
+       "type": "nominal",
+       "title": "Route"
+      }
+     ]
+    }
+   },
+   "seconds": 9.7
+  },
+  {
+   "id": 8,
+   "question": "When are delays the worst, by weekday and hour?",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Average delay by weekday and hour",
+    "mark": "rect",
+    "encoding": {
+     "x": {
+      "field": "hour",
+      "type": "quantitative",
+      "title": "Hour of the day"
+     },
+     "y": {
+      "field": "weekday",
+      "type": "nominal",
+      "sort": [
+       "Monday",
+       "Tuesday",
+       "Wednesday",
+       "Thursday",
+       "Friday",
+       "Saturday",
+       "Sunday"
+      ],
+      "title": "Weekday"
+     },
+     "color": {
+      "field": "avg_delay",
+      "type": "quantitative",
+      "title": "Average delay (min)"
+     }
+    }
+   },
+   "seconds": 5.6
+  },
+  {
+   "id": 9,
+   "question": "Break down the cancellation causes for the 5 airlines with the most cancellations",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Cancellation causes for top 5 airlines",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "cancelled_flights",
+      "type": "quantitative",
+      "title": "Cancelled flights"
+     },
+     "y": {
+      "field": "cause",
+      "type": "nominal",
+      "title": "Cancellation cause"
+     },
+     "color": {
+      "field": "airline",
+      "type": "nominal",
+      "title": "Airline"
+     }
+    }
+   },
+   "seconds": 4.6
+  },
+  {
+   "id": 10,
+   "question": "How does the daily traffic of Delta, United and American compare?",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Daily traffic comparison for Delta, United, and American Airlines",
+    "mark": "line",
+    "encoding": {
+     "x": {
+      "field": "flight_date",
+      "type": "temporal",
+      "title": "Date"
+     },
+     "y": {
+      "field": "flights",
+      "type": "quantitative",
+      "title": "Number of flights"
+     },
+     "color": {
+      "field": "airline",
+      "type": "nominal",
+      "title": "Airline"
+     }
+    }
+   },
+   "seconds": 4.9
+  },
+  {
+   "id": 11,
+   "question": "What is the delay pattern across the week?",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Average Arrival Delay by Weekday",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "weekday",
+      "type": "nominal",
+      "sort": [
+       "Monday",
+       "Tuesday",
+       "Wednesday",
+       "Thursday",
+       "Friday",
+       "Saturday",
+       "Sunday"
+      ],
+      "title": "Weekday"
+     },
+     "y": {
+      "field": "avg_arrival_delay",
+      "type": "quantitative",
+      "title": "Average Arrival Delay (minutes)"
+     }
+    }
+   },
+   "seconds": 4.6
+  },
+  {
+   "id": 12,
+   "question": "Which departure states have the most late arrivals (over an hour)?",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Departure states with most late arrivals (over an hour)",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "late_flights",
+      "type": "quantitative",
+      "title": "Late flights"
+     },
+     "y": {
+      "field": "state",
+      "type": "nominal",
+      "sort": "-x",
+      "title": "State"
+     }
+    }
+   },
+   "seconds": 3.9
+  },
+  {
+   "id": 13,
+   "question": "Did departure delays get better or worse during the month?",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Average departure delay over the month",
+    "mark": "line",
+    "encoding": {
+     "x": {
+      "field": "flight_date",
+      "type": "temporal",
+      "title": "Date"
+     },
+     "y": {
+      "field": "avg_departure_delay",
+      "type": "quantitative",
+      "title": "Average departure delay (min)"
+     }
+    }
+   },
+   "seconds": 3.7
+  },
+  {
+   "id": 14,
+   "question": "Show the cancellation rate of each airline as a bar chart",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Cancellation rate by airline",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "cancellation_rate",
+      "type": "quantitative",
+      "title": "Cancellation rate (%)"
+     },
+     "y": {
+      "field": "airline",
+      "type": "nominal",
+      "sort": "-x",
+      "title": "Airline"
+     }
+    }
+   },
+   "seconds": 3.8
+  },
+  {
+   "id": 15,
+   "question": "Plot a line chart of daily cancelled flights",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Daily Cancelled Flights",
+    "mark": {
+     "type": "line",
+     "point": true
+    },
+    "encoding": {
+     "x": {
+      "field": "flight_date",
+      "type": "temporal",
+      "title": "Date"
+     },
+     "y": {
+      "field": "cancelled_flights",
+      "type": "quantitative",
+      "title": "Cancelled Flights"
+     }
+    }
+   },
+   "seconds": 3.9
+  },
+  {
+   "id": 16,
+   "question": "What does the distribution of arrival delays look like?",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Distribution of arrival delays",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "delay_bucket",
+      "type": "quantitative",
+      "title": "Delay bucket (min)"
+     },
+     "y": {
+      "field": "flights",
+      "type": "quantitative",
+      "title": "Number of flights"
+     }
+    }
+   },
+   "seconds": 3.6
+  }
+ ]
+}

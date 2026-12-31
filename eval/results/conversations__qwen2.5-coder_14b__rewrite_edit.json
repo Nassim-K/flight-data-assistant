@@ -1,0 +1,114 @@
+{
+ "model": "qwen2.5-coder:14b",
+ "memory": "rewrite_edit",
+ "records": [
+  {
+   "id": 1,
+   "kind": "swap entity, keep constraints",
+   "final": "what about United instead?",
+   "sql": "SELECT COUNT(*) AS weekend_flights\nFROM flights f\nJOIN airlines a ON a.code = f.airline_code\nWHERE a.name = 'United Airlines'\nAND EXTRACT(DOW FROM f.flight_date) IN (0, 6);",
+   "understood_as": "How many flights did United operate on weekends?",
+   "status": "wrong",
+   "seconds": 6.1
+  },
+  {
+   "id": 2,
+   "kind": "change one constraint after a swap",
+   "final": "and on weekdays instead?",
+   "sql": "SELECT COUNT(*) AS weekday_flights\nFROM flights f\nJOIN airlines a ON a.code = f.airline_code\nWHERE a.name = 'Delta Air Lines'\nAND EXTRACT(DOW FROM f.flight_date) BETWEEN 1 AND 5;",
+   "understood_as": "How many flights did Delta operate on weekdays?",
+   "status": "wrong",
+   "seconds": 3.3
+  },
+  {
+   "id": 3,
+   "kind": "use a value from the answer",
+   "final": "and how many of those flights were delayed by 15 minutes or more?",
+   "sql": "SELECT COUNT(*) AS delayed_flights\nFROM flights WHERE origin = 'DFW' AND arr_delay_minutes >= 15 AND NOT cancelled;",
+   "understood_as": "How many of those flights from Dallas Fort Worth International Airport were delayed by 15 minutes or more?",
+   "status": "correct",
+   "seconds": 2.9
+  },
+  {
+   "id": 4,
+   "kind": "swap entity",
+   "final": "Et pour United ?",
+   "sql": "SELECT ROUND(AVG(arr_delay_minutes), 1) AS avg_arrival_delay\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE a.name = 'United Airlines' AND NOT cancelled;",
+   "understood_as": "Quel est le retard moyen à l'arrivée de United ?",
+   "status": "correct",
+   "seconds": 3.0
+  },
+  {
+   "id": 5,
+   "kind": "pronoun",
+   "final": "Et quelle est la distance moyenne de ses vols ?",
+   "sql": "SELECT ROUND(AVG(distance_miles), 1) AS avg_distance_miles\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE a.name = 'Southwest Airlines' AND NOT cancelled;",
+   "understood_as": "Quelle est la distance moyenne des vols de Southwest Airlines ?",
+   "status": "correct",
+   "seconds": 3.2
+  },
+  {
+   "id": 6,
+   "kind": "topic switch",
+   "final": "Quel est le retard moyen au départ de Seattle ?",
+   "sql": "SELECT ROUND(AVG(dep_delay_minutes), 1) AS avg_departure_delay\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE f.origin = 'SEA' AND a.name = 'Delta Air Lines' AND f.flight_date BETWEEN '2023-01-01' AND '2023-12-31' AND NOT cancelled;",
+   "understood_as": "Quel est le retard moyen au départ de Seattle pour Delta Airlines entre le 1er janvier 2023 et le 31 décembre 2023 ?",
+   "status": "wrong",
+   "seconds": 5.3
+  },
+  {
+   "id": 7,
+   "kind": "add a constraint three times",
+   "final": "et seulement les annulés ?",
+   "sql": "SELECT COUNT(*) AS cancelled_flights\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE f.origin = 'DEN' AND a.name = 'United Airlines' AND f.cancelled;",
+   "understood_as": "Combien de vols United partent de Denver le matin et seulement les annulés ?",
+   "status": "wrong",
+   "seconds": 3.6
+  },
+  {
+   "id": 8,
+   "kind": "remove a constraint",
+   "final": "ok, and without the weekend restriction?",
+   "sql": "SELECT COUNT(*) AS delayed_flights\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE a.name = 'Delta Air Lines' AND f.arr_delay_minutes >= 15 AND NOT f.cancelled;",
+   "understood_as": "How many Delta flights were delayed by 15 minutes or more without the weekend restriction?",
+   "status": "correct",
+   "seconds": 3.3
+  },
+  {
+   "id": 9,
+   "kind": "swap entity (airport)",
+   "final": "And at Chicago O'Hare?",
+   "sql": "SELECT ROUND(AVG(dep_delay_minutes), 1) AS avg_departure_delay\nFROM flights WHERE origin = 'ORD' AND NOT cancelled;",
+   "understood_as": "What is the average departure delay at Chicago O'Hare?",
+   "status": "correct",
+   "seconds": 2.5
+  },
+  {
+   "id": 10,
+   "kind": "pronoun + language switch",
+   "final": "Et le taux d'annulation de cette compagnie ?",
+   "sql": "SELECT ROUND(SUM(CAST(cancelled AS INTEGER)) * 100.0 / COUNT(*), 1) AS cancellation_rate\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE a.name = 'Southwest Airlines';",
+   "understood_as": "Quel est le taux d'annulation de Southwest Airlines ?",
+   "status": "wrong",
+   "seconds": 5.5
+  },
+  {
+   "id": 11,
+   "kind": "positional reference",
+   "final": "How many of the second one's flights were cancelled?",
+   "sql": "SELECT COUNT(*) AS cancelled_flights\nFROM flights WHERE origin = 'DIA' AND cancelled;",
+   "understood_as": "How many of the flights from Denver International Airport were cancelled?",
+   "status": "wrong",
+   "seconds": 2.3
+  },
+  {
+   "id": 12,
+   "kind": "topic switch after a chain",
+   "final": "What is the longest flight distance in miles?",
+   "sql": "SELECT MAX(distance_miles) AS longest_flight_distance\nFROM flights;",
+   "understood_as": "What is the longest flight distance in miles?",
+   "status": "correct",
+   "seconds": 1.8
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "model": "qwen2.5-coder:14b",
+ "label": "feedback_fix2",
+ "records": [
+  {
+   "id": 17,
+   "question": "Quels sont les retards en pourcent de toutes les compagnies en fonction des jours ?",
+   "attempts": 1,
+   "status": "wrong",
+   "reason": "mark ['bar'] not in ['line']",
+   "spec": {
+    "title": "Delays as percentage of all flights by airline and day",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "day_name",
+      "type": "nominal",
+      "sort": [
+       "Monday",
+       "Tuesday",
+       "Wednesday",
+       "Thursday",
+       "Friday",
+       "Saturday",
+       "Sunday"
+      ],
+      "title": "Day of the week"
+     },
+     "y": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Delay percentage"
+     },
+     "color": {
+      "field": "name",
+      "type": "nominal",
+      "title": "Airline",
+      "scale": {
+       "scheme": "category20"
+      }
+     }
+    }
+   },
+   "seconds": 7.8
+  },
+  {
+   "id": 18,
+   "question": "fais un graphique des compagnies les plus busy en fonction des jours de la semaine",
+   "attempts": 1,
+   "status": "wrong",
+   "reason": "mark ['bar'] not in ['line']",
+   "spec": {
+    "title": "Busiest airlines by day of the week",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Number of flights"
+     },
+     "y": {
+      "field": "name",
+      "type": "nominal",
+      "title": "Airline"
+     },
+     "color": {
+      "field": "day_name",
+      "type": "nominal",
+      "title": "Day of the week",
+      "sort": [
+       "Monday",
+       "Tuesday",
+       "Wednesday",
+       "Thursday",
+       "Friday",
+       "Saturday",
+       "Sunday"
+      ]
+     }
+    }
+   },
+   "seconds": 5.6
+  },
+  {
+   "id": 19,
+   "question": "fais un camembert représentatif de la part de marché de toutes les compagnies en terme de nombre de vols",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Market share of airlines by flight count",
+    "mark": "arc",
+    "encoding": {
+     "theta": {
+      "field": "flight_count",
+      "type": "quantitative",
+      "title": "Number of flights"
+     },
+     "color": {
+      "field": "name",
+      "type": "nominal",
+      "title": "Airline",
+      "scale": {
+       "scheme": "category20"
+      }
+     }
+    }
+   },
+   "seconds": 3.5
+  }
+ ]
+}

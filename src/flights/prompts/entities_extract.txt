@@ -1,0 +1,4 @@
+Extract the names of airports, cities and airlines mentioned in the user's question.
+Output a JSON list of strings, copied exactly as written (keep any typos).
+Do not include generic words (airline, airport, flights), dates, or days of the week.
+Output [] if there are none.

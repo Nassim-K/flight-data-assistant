@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+*.duckdb
+.env
+charts/
+logs/
+node_modules/
+frontend/dist/

@@ -1,0 +1,91 @@
+{
+ "model": "qwen2.5-coder:14b",
+ "label": "derived_cols",
+ "records": [
+  {
+   "id": 8,
+   "lang": "fr",
+   "difficulty": "easy",
+   "tags": [],
+   "question": "Combien de vols Southwest Airlines ont été effectués ?",
+   "sql": "SELECT COUNT(*) AS southwest_flights\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE a.name = 'Southwest Airlines';",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 6.4
+  },
+  {
+   "id": 17,
+   "lang": "fr",
+   "difficulty": "medium",
+   "tags": [],
+   "question": "Combien de vols de Los Angeles à New York JFK ?",
+   "sql": "SELECT COUNT(*) AS flight_count\nFROM flights WHERE origin = 'LAX' AND dest = 'JFK';",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.7
+  },
+  {
+   "id": 23,
+   "lang": "fr",
+   "difficulty": "hard",
+   "tags": [],
+   "question": "Quel est le pourcentage de vols retardés pour chaque compagnie ?",
+   "sql": "SELECT a.name, ROUND(100.0 * SUM(CASE WHEN f.arr_delay_minutes >= 15 THEN 1 ELSE 0 END) / COUNT(*), 2) AS delayed_percentage\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nGROUP BY a.name;",
+   "attempts": 1,
+   "status": "wrong",
+   "seconds": 3.0
+  },
+  {
+   "id": 29,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [],
+   "question": "Which airlines have a cancellation rate above the overall rate?",
+   "sql": "WITH overall_rate AS (\n    SELECT (SUM(cancelled) * 100.0 / COUNT(*)) AS rate\n    FROM flights\n),\nairline_rates AS (\n    SELECT a.name, (SUM(f.cancelled) * 100.0 / COUNT(*)) AS rate\n    FROM flights f JOIN airlines a ON a.code = f.airline_code\n    GROUP BY a.name\n)\nSELECT ar.name, ar.rate\nFROM airline_rates ar, overall_rate or\nWHERE ar.rate > or.rate;",
+   "attempts": 3,
+   "status": "error",
+   "error": "SQL could not be parsed: Invalid expression / Unexpected token. Line 11, Col: 38.\n   = f.airline_code\n    GROUP BY a.name\n)\nSELECT ar.name, ar.rate\nFROM airline_rates ar, overall_rate \u001b[4mor\u001b[0m\nWHERE",
+   "seconds": 12.5
+  },
+  {
+   "id": 45,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [
+    "temporal"
+   ],
+   "question": "What is the average arrival delay for flights scheduled to leave after 6 PM on weekdays?",
+   "sql": "SELECT ROUND(AVG(arr_delay_minutes), 1) AS avg_arrival_delay\nFROM flights\nWHERE dep_hour > 18 AND NOT is_weekend AND NOT cancelled;",
+   "attempts": 1,
+   "status": "wrong",
+   "seconds": 2.0
+  },
+  {
+   "id": 49,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [
+    "temporal",
+    "entity"
+   ],
+   "question": "What is the busiest day of the week for departures from Denver?",
+   "sql": "SELECT day_name, COUNT(*) AS departure_count\nFROM flights WHERE origin = 'DEN' AND NOT cancelled\nGROUP BY day_name ORDER BY departure_count DESC LIMIT 1;",
+   "attempts": 1,
+   "status": "wrong",
+   "seconds": 1.9
+  },
+  {
+   "id": 52,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [
+    "temporal"
+   ],
+   "question": "At which hour of the day are the most flights scheduled to depart?",
+   "sql": "SELECT dep_hour, COUNT(*) AS flight_count\nFROM flights WHERE NOT cancelled\nGROUP BY dep_hour ORDER BY flight_count DESC LIMIT 1;",
+   "attempts": 1,
+   "status": "wrong",
+   "seconds": 1.7
+  }
+ ]
+}

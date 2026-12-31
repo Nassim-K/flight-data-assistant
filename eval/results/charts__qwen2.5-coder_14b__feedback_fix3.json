@@ -1,0 +1,103 @@
+{
+ "model": "qwen2.5-coder:14b",
+ "label": "feedback_fix3",
+ "records": [
+  {
+   "id": 17,
+   "question": "Quels sont les retards en pourcent de toutes les compagnies en fonction des jours ?",
+   "attempts": 1,
+   "status": "wrong",
+   "reason": "mark ['bar'] not in ['line']",
+   "spec": {
+    "title": "Percentage of delays by airline per day",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "day_name",
+      "type": "nominal",
+      "title": "Day",
+      "sort": [
+       "Monday",
+       "Tuesday",
+       "Wednesday",
+       "Thursday",
+       "Friday",
+       "Saturday",
+       "Sunday"
+      ]
+     },
+     "y": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Percentage of delays"
+     },
+     "color": {
+      "field": "name",
+      "type": "nominal",
+      "title": "Airline",
+      "scale": {
+       "scheme": "category20"
+      }
+     }
+    }
+   },
+   "seconds": 8.4
+  },
+  {
+   "id": 18,
+   "question": "fais un graphique des compagnies les plus busy en fonction des jours de la semaine",
+   "attempts": 1,
+   "status": "wrong",
+   "reason": "mark ['bar'] not in ['line']",
+   "spec": {
+    "title": "Busiest Airlines by Day of the Week",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "name",
+      "type": "nominal",
+      "title": "Airline"
+     },
+     "y": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Number of Flights"
+     },
+     "color": {
+      "field": "day_name",
+      "type": "nominal",
+      "title": "Day of the Week"
+     }
+    }
+   },
+   "seconds": 4.7
+  },
+  {
+   "id": 19,
+   "question": "fais un camembert représentatif de la part de marché de toutes les compagnies en terme de nombre de vols",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Market share of airlines by flight count",
+    "mark": "arc",
+    "encoding": {
+     "theta": {
+      "field": "flight_count",
+      "type": "quantitative",
+      "title": "Number of flights"
+     },
+     "color": {
+      "field": "name",
+      "type": "nominal",
+      "title": "Airline",
+      "scale": {
+       "scheme": "category20"
+      }
+     }
+    }
+   },
+   "seconds": 3.5
+  }
+ ]
+}

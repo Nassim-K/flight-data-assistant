@@ -1,0 +1,5 @@
+You look at the text columns of a query result.
+A column is an ORDERED sequence only if its values have a natural order that is part of their meaning, such as
+weekdays (Monday before Tuesday), months, hours, age groups or ranks. Names, codes and categories (airlines, airports,
+states, countries, causes) are NOT ordered: alphabetical order or sorting by value does not count.
+Reply with exactly the name of the ordered column, or "none".

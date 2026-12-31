@@ -1,0 +1,21 @@
+llm:
+  # Any OpenAI-compatible server. LM Studio: http://localhost:1234/v1
+  base_url: http://localhost:11434/v1
+  api_key: ollama  # required by the client, ignored by Ollama
+  model: qwen2.5-coder:14b
+  temperature: 0  # deterministic output keeps evaluation reproducible
+  max_tokens: 512  # a truncated reply fails SQL parsing and goes through the retry loop
+  timeout_seconds: 120
+
+# Database DSNs are secrets: they live in .env (see .env.example).
+
+guardrails:
+  max_rows: 100
+  chart_max_rows: 2000   # a chart can hold far more points than a terminal table can show
+  statement_timeout_ms: 5000
+  max_plan_cost: 1000000   # planner cost units; normal queries here cost < 100k
+
+pipeline:
+  max_retries: 2   # extra attempts after a failed query, showing the model its error
+  memory: rewrite_state  # rewrite | rewrite_edit | rewrite_state | history  (how follow-up messages use the conversation)
+  entities: llm    # none | ngram | llm  (how names in the question are resolved to database values)

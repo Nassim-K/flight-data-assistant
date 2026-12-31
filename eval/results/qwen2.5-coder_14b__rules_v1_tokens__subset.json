@@ -1,0 +1,95 @@
+{
+ "model": "qwen2.5-coder:14b",
+ "label": "rules_v1_tokens",
+ "records": [
+  {
+   "id": 14,
+   "lang": "fr",
+   "difficulty": "medium",
+   "tags": [],
+   "question": "Quelle compagnie annule la plus grande part de ses vols ?",
+   "sql": "SELECT a.name, ROUND((SUM(f.cancelled::int) * 100.0 / COUNT(*)), 1) AS cancellation_rate\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nGROUP BY a.name ORDER BY cancellation_rate DESC LIMIT 1;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 4.9
+  },
+  {
+   "id": 29,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [],
+   "question": "Which airlines have a cancellation rate above the overall rate?",
+   "sql": "WITH overall_rate AS (\n    SELECT (SUM(cancelled) * 1.0 / COUNT(*)) AS rate\n    FROM flights\n),\nairline_rates AS (\n    SELECT a.name, (SUM(f.cancelled) * 1.0 / COUNT(*)) AS rate\n    FROM flights f JOIN airlines a ON a.code = f.airline_code\n    GROUP BY a.name\n)\nSELECT ar.name, ar.rate\nFROM airline_rates ar, overall_rate or\nWHERE ar.rate > or.rate;",
+   "attempts": 3,
+   "status": "error",
+   "error": "SQL could not be parsed: Invalid expression / Unexpected token. Line 11, Col: 38.\n   = f.airline_code\n    GROUP BY a.name\n)\nSELECT ar.name, ar.rate\nFROM airline_rates ar, overall_rate \u001b[4mor\u001b[0m\nWHERE",
+   "seconds": 12.1
+  },
+  {
+   "id": 38,
+   "lang": "en",
+   "difficulty": "medium",
+   "tags": [
+    "entity"
+   ],
+   "question": "What is the cancellation rate of Southwest?",
+   "sql": "SELECT ROUND(SUM(cancelled::INT) * 100.0 / COUNT(*), 2) AS cancellation_rate\nFROM flights WHERE airline_code = 'WN';",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 2.2
+  },
+  {
+   "id": 47,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [
+    "temporal"
+   ],
+   "question": "How many percentage points higher was the cancellation rate in the first half of January (1st to 15th) than in the second half (16th to 31st)?",
+   "sql": "WITH first_half AS (\n    SELECT (SUM(CAST(cancelled AS INTEGER)) * 100.0 / COUNT(*)) AS cancellation_rate\n    FROM flights WHERE flight_date BETWEEN '2025-01-01' AND '2025-01-15'\n),\nsecond_half AS (\n    SELECT (SUM(CAST(cancelled AS INTEGER)) * 100.0 / COUNT(*)) AS cancellation_rate\n    FROM flights WHERE flight_date BETWEEN '2025-01-16' AND '2025-01-31'\n)\nSELECT (first_half.cancellation_rate - second_half.cancellation_rate) AS difference\nFROM first_half, second_half;",
+   "attempts": 2,
+   "status": "correct",
+   "seconds": 11.3
+  },
+  {
+   "id": 52,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [
+    "temporal"
+   ],
+   "question": "At which hour of the day are the most flights scheduled to depart?",
+   "sql": "SELECT EXTRACT(HOUR FROM scheduled_dep_time) AS hour, COUNT(*) AS flight_count\nFROM flights GROUP BY hour ORDER BY flight_count DESC LIMIT 1;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.9
+  },
+  {
+   "id": 53,
+   "lang": "fr",
+   "difficulty": "medium",
+   "tags": [
+    "entity",
+    "feedback"
+   ],
+   "question": "Il y a-t-il plus de vols le matin ou l'après-midi à Dallas ?",
+   "sql": "SELECT \n    CASE \n        WHEN EXTRACT(HOUR FROM scheduled_dep_time) < 12 THEN 'Morning'\n        ELSE 'Afternoon'\n    END AS time_of_day,\n    COUNT(*) AS flight_count\nFROM flights\nWHERE origin IN ('DAL', 'DFW') AND NOT cancelled\nGROUP BY time_of_day;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 3.1
+  },
+  {
+   "id": 54,
+   "lang": "fr",
+   "difficulty": "hard",
+   "tags": [
+    "feedback"
+   ],
+   "question": "Quelle est la route la plus populaire et celle la moins populaire ?",
+   "sql": "(SELECT origin, dest, COUNT(*) AS route_count\nFROM flights WHERE NOT cancelled\nGROUP BY origin, dest\nORDER BY route_count DESC LIMIT 1)\nUNION ALL\n(SELECT origin, dest, COUNT(*) AS route_count\nFROM flights WHERE NOT cancelled\nGROUP BY origin, dest\nORDER BY route_count ASC LIMIT 1);",
+   "attempts": 2,
+   "status": "correct",
+   "seconds": 6.3
+  }
+ ]
+}

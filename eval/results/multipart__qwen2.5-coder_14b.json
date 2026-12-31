@@ -1,0 +1,243 @@
+[
+ {
+  "id": 1,
+  "message": "Combien de vols ont été annulés et quelle compagnie a le plus de retards ?",
+  "expected_parts": 2,
+  "plan": [
+   "Combien de vols ont été annulés ?",
+   "Quelle compagnie a le plus de retards ?"
+  ],
+  "split_ok": true,
+  "parts_ok": [
+   true,
+   true
+  ],
+  "passed": true
+ },
+ {
+  "id": 2,
+  "message": "Donne-moi le nombre de vols par compagnie et l'évolution des annulations par jour",
+  "expected_parts": 2,
+  "plan": [
+   "Donne-moi le nombre de vols par compagnie",
+   "Donne-moi l'évolution des annulations par jour"
+  ],
+  "split_ok": true,
+  "parts_ok": [
+   true,
+   true
+  ],
+  "passed": true
+ },
+ {
+  "id": 3,
+  "message": "Quel est l'aéroport le plus occupé et combien de vols Delta y ont décollé ?",
+  "expected_parts": 2,
+  "plan": [
+   "Quel est l'aéroport le plus occupé?",
+   "Combien de vols Delta y ont décollé ?"
+  ],
+  "split_ok": true,
+  "parts_ok": [
+   true,
+   true
+  ],
+  "passed": true
+ },
+ {
+  "id": 4,
+  "message": "What is the average departure delay in Atlanta and how many flights were cancelled in Boston?",
+  "expected_parts": 2,
+  "plan": [
+   "What is the average departure delay in Atlanta?",
+   "How many flights were cancelled in Boston?"
+  ],
+  "split_ok": true,
+  "parts_ok": [
+   true,
+   true
+  ],
+  "passed": true
+ },
+ {
+  "id": 5,
+  "message": "Combien de vols Southwest a effectués et quel est le retard moyen à l'arrivée de Delta ?",
+  "expected_parts": 2,
+  "plan": [
+   "Combien de vols Southwest a effectués ?",
+   "Quel est le retard moyen à l'arrivée de Delta ?"
+  ],
+  "split_ok": true,
+  "parts_ok": [
+   true,
+   true
+  ],
+  "passed": true
+ },
+ {
+  "id": 6,
+  "message": "How many flights were there in January, what share of them was cancelled, and which airline cancelled the most?",
+  "expected_parts": 3,
+  "plan": [
+   "How many flights were there in January?",
+   "What share of them was cancelled?",
+   "Which airline cancelled the most?"
+  ],
+  "split_ok": true,
+  "parts_ok": [
+   true,
+   true,
+   true
+  ],
+  "passed": true
+ },
+ {
+  "id": 7,
+  "message": "Which airline has the most flights and what is its cancellation rate?",
+  "expected_parts": 2,
+  "plan": [
+   "Which airline has the most flights?",
+   "What is its cancellation rate?"
+  ],
+  "split_ok": true,
+  "parts_ok": [
+   true,
+   true
+  ],
+  "passed": true
+ },
+ {
+  "id": 8,
+  "message": "Show me the cancellation rate per airline and how cancellations evolved over the month",
+  "expected_parts": 2,
+  "plan": [
+   "Show me the cancellation rate per airline",
+   "How cancellations evolved over the month"
+  ],
+  "split_ok": true,
+  "parts_ok": [
+   true,
+   true
+  ],
+  "passed": true
+ },
+ {
+  "id": 9,
+  "message": "Quel jour a eu le plus d'annulations et quelle compagnie était la plus touchée ce jour-là ?",
+  "expected_parts": 2,
+  "plan": [
+   "Quel jour a eu le plus d'annulations?",
+   "Quelle compagnie était la plus touchée ce jour-là ?"
+  ],
+  "split_ok": true,
+  "parts_ok": [
+   false,
+   false
+  ],
+  "passed": false
+ },
+ {
+  "id": 10,
+  "message": "How much longer are evening flights (scheduled departure 18:00 or later) delayed on arrival than morning flights (scheduled departure before 12:00), on average?",
+  "expected_parts": 1,
+  "plan": [
+   "How much longer are evening flights (scheduled departure 18:00 or later) delayed on arrival than morning flights (scheduled departure before 12:00), on average?"
+  ],
+  "split_ok": true,
+  "parts_ok": [
+   true
+  ],
+  "passed": true
+ },
+ {
+  "id": 11,
+  "message": "Combien de vols Delta sont partis d'Atlanta entre le 5 et le 12 janvier ?",
+  "expected_parts": 1,
+  "plan": [
+   "Combien de vols Delta sont partis d'Atlanta entre le 5 et le 12 janvier ?"
+  ],
+  "split_ok": true,
+  "parts_ok": [
+   true
+  ],
+  "passed": true
+ },
+ {
+  "id": 12,
+  "message": "Quel est le retard moyen à l'arrivée des vols United vers San Francisco ?",
+  "expected_parts": 1,
+  "plan": [
+   "Quel est le retard moyen à l'arrivée des vols United vers San Francisco ?"
+  ],
+  "split_ok": true,
+  "parts_ok": [
+   true
+  ],
+  "passed": true
+ },
+ {
+  "id": 13,
+  "message": "How many Alaska flights went from Seattle to Los Angeles?",
+  "expected_parts": 1,
+  "plan": [
+   "How many Alaska flights went from Seattle to Los Angeles?"
+  ],
+  "split_ok": true,
+  "parts_ok": [
+   true
+  ],
+  "passed": true
+ },
+ {
+  "id": 14,
+  "message": "Combien de vols ont eu un retard à l'arrivée supérieur au retard moyen à l'arrivée de leur propre compagnie ?",
+  "expected_parts": 1,
+  "plan": [
+   "Combien de vols ont eu un retard à l'arrivée supérieur au retard moyen à l'arrivée de leur propre compagnie ?"
+  ],
+  "split_ok": true,
+  "parts_ok": [
+   true
+  ],
+  "passed": true
+ },
+ {
+  "id": 15,
+  "message": "How many percentage points higher was the cancellation rate in the first half of January (1st to 15th) than in the second half (16th to 31st)?",
+  "expected_parts": 1,
+  "plan": [
+   "How many percentage points higher was the cancellation rate in the first half of January (1st to 15th) than in the second half (16th to 31st)?"
+  ],
+  "split_ok": true,
+  "parts_ok": [
+   true
+  ],
+  "passed": true
+ },
+ {
+  "id": 16,
+  "message": "Quel est le pourcentage de vols retardés pour chaque compagnie ?",
+  "expected_parts": 1,
+  "plan": [
+   "Quel est le pourcentage de vols retardés pour chaque compagnie ?"
+  ],
+  "split_ok": true,
+  "parts_ok": [
+   false
+  ],
+  "passed": true
+ },
+ {
+  "id": 17,
+  "message": "Il y a-t-il plus de vols le matin ou l'après-midi à Dallas ?",
+  "expected_parts": 1,
+  "plan": [
+   "Il y a-t-il plus de vols le matin ou l'après-midi à Dallas ?"
+  ],
+  "split_ok": true,
+  "parts_ok": [
+   true
+  ],
+  "passed": true
+ }
+]

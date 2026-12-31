@@ -1,0 +1,319 @@
+[
+ {
+  "id": 1,
+  "kind": "swap entity, keep constraints",
+  "turns": [
+   {
+    "message": "How many flights did Delta operate?",
+    "standalone": "How many flights did Delta operate?",
+    "sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Delta Air Lines'",
+    "answer": "Delta operated 76,306 flights."
+   },
+   {
+    "message": "and only on weekends?",
+    "standalone": "How many flights did Delta operate on weekends?",
+    "sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Delta Air Lines' AND EXTRACT(dow FROM f.flight_date) IN (0, 6)",
+    "answer": "Delta operated 18,966 flights on weekends."
+   },
+   {
+    "message": "and how many of those were delayed?",
+    "standalone": "How many of Delta's weekend flights were delayed by 15 minutes or more?",
+    "sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Delta Air Lines' AND EXTRACT(dow FROM f.flight_date) IN (0, 6) AND f.arr_delay_minutes >= 15",
+    "answer": "4,636 of Delta's weekend flights were delayed by 15 minutes or more."
+   }
+  ],
+  "final": "what about United instead?",
+  "gold_sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'United Airlines' AND EXTRACT(dow FROM f.flight_date) IN (0, 6) AND f.arr_delay_minutes >= 15",
+  "alternatives": []
+ },
+ {
+  "id": 2,
+  "kind": "change one constraint after a swap",
+  "turns": [
+   {
+    "message": "How many flights did Delta operate?",
+    "standalone": "How many flights did Delta operate?",
+    "sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Delta Air Lines'",
+    "answer": "Delta operated 76,306 flights."
+   },
+   {
+    "message": "and only on weekends?",
+    "standalone": "How many flights did Delta operate on weekends?",
+    "sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Delta Air Lines' AND EXTRACT(dow FROM f.flight_date) IN (0, 6)",
+    "answer": "Delta operated 18,966 flights on weekends."
+   },
+   {
+    "message": "and how many of those were delayed?",
+    "standalone": "How many of Delta's weekend flights were delayed by 15 minutes or more?",
+    "sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Delta Air Lines' AND EXTRACT(dow FROM f.flight_date) IN (0, 6) AND f.arr_delay_minutes >= 15",
+    "answer": "4,636 of Delta's weekend flights were delayed by 15 minutes or more."
+   },
+   {
+    "message": "what about United instead?",
+    "standalone": "How many of United's weekend flights were delayed by 15 minutes or more?",
+    "sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'United Airlines' AND EXTRACT(dow FROM f.flight_date) IN (0, 6) AND f.arr_delay_minutes >= 15",
+    "answer": "3,379 of United's weekend flights were delayed by 15 minutes or more."
+   }
+  ],
+  "final": "and on weekdays instead?",
+  "gold_sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'United Airlines' AND EXTRACT(dow FROM f.flight_date) BETWEEN 1 AND 5 AND f.arr_delay_minutes >= 15",
+  "alternatives": []
+ },
+ {
+  "id": 3,
+  "kind": "use a value from the answer",
+  "turns": [
+   {
+    "message": "Which airport has the most departures?",
+    "standalone": "Which airport has the most departures?",
+    "sql": "SELECT ap.name, COUNT(*) FROM flights f JOIN airports ap ON ap.iata_code = f.origin GROUP BY 1 ORDER BY 2 DESC LIMIT 1",
+    "answer": "Dallas Fort Worth International Airport has the most departures, with 25,124 flights."
+   }
+  ],
+  "final": "and how many of those flights were delayed by 15 minutes or more?",
+  "gold_sql": "SELECT COUNT(*) FROM flights f WHERE f.origin = 'DFW' AND f.arr_delay_minutes >= 15",
+  "alternatives": []
+ },
+ {
+  "id": 4,
+  "kind": "swap entity",
+  "turns": [
+   {
+    "message": "Quel est le retard moyen à l'arrivée de Delta ?",
+    "standalone": "Quel est le retard moyen à l'arrivée de Delta ?",
+    "sql": "SELECT ROUND(AVG(f.arr_delay_minutes), 1) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Delta Air Lines' AND NOT f.cancelled",
+    "answer": "Le retard moyen de Delta est de 5.2 minutes."
+   }
+  ],
+  "final": "Et pour United ?",
+  "gold_sql": "SELECT ROUND(AVG(f.arr_delay_minutes), 1) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'United Airlines' AND NOT f.cancelled",
+  "alternatives": []
+ },
+ {
+  "id": 5,
+  "kind": "pronoun",
+  "turns": [
+   {
+    "message": "Which airline cancels the most flights?",
+    "standalone": "Which airline cancels the most flights?",
+    "sql": "SELECT a.name, COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE f.cancelled GROUP BY 1 ORDER BY 2 DESC LIMIT 1",
+    "answer": "Southwest Airlines cancels the most flights: 3,016."
+   }
+  ],
+  "final": "Et quelle est la distance moyenne de ses vols ?",
+  "gold_sql": "SELECT ROUND(AVG(f.distance_miles), 1) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Southwest Airlines'",
+  "alternatives": [
+   "SELECT ROUND(AVG(f.distance_miles), 1) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Southwest Airlines' AND NOT f.cancelled"
+  ]
+ },
+ {
+  "id": 6,
+  "kind": "topic switch",
+  "turns": [
+   {
+    "message": "How many flights were cancelled?",
+    "standalone": "How many flights were cancelled?",
+    "sql": "SELECT COUNT(*) FROM flights WHERE cancelled",
+    "answer": "16,312 flights were cancelled."
+   }
+  ],
+  "final": "Quel est le retard moyen au départ de Seattle ?",
+  "gold_sql": "SELECT ROUND(AVG(dep_delay_minutes), 1) FROM flights WHERE origin = 'SEA' AND NOT cancelled",
+  "alternatives": []
+ },
+ {
+  "id": 7,
+  "kind": "add a constraint three times",
+  "turns": [
+   {
+    "message": "Combien de vols partent de Denver ?",
+    "standalone": "Combien de vols partent de Denver ?",
+    "sql": "SELECT COUNT(*) FROM flights WHERE origin = 'DEN'",
+    "answer": "24,732 vols partent de Denver."
+   },
+   {
+    "message": "et seulement ceux de United ?",
+    "standalone": "Combien de vols United partent de Denver ?",
+    "sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'United Airlines' AND f.origin = 'DEN'",
+    "answer": "8,451 vols United partent de Denver."
+   },
+   {
+    "message": "et le matin ?",
+    "standalone": "Combien de vols United partent de Denver le matin ?",
+    "sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'United Airlines' AND f.origin = 'DEN' AND f.scheduled_dep_time < '12:00'",
+    "answer": "3,480 vols United partent de Denver le matin."
+   }
+  ],
+  "final": "et seulement les annulés ?",
+  "gold_sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'United Airlines' AND f.origin = 'DEN' AND f.scheduled_dep_time < '12:00' AND f.cancelled",
+  "alternatives": []
+ },
+ {
+  "id": 8,
+  "kind": "remove a constraint",
+  "turns": [
+   {
+    "message": "How many Delta flights are there on weekends?",
+    "standalone": "How many Delta flights are there on weekends?",
+    "sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Delta Air Lines' AND EXTRACT(dow FROM f.flight_date) IN (0, 6)",
+    "answer": "There are 18,966 Delta flights on weekends."
+   },
+   {
+    "message": "and only the delayed ones?",
+    "standalone": "How many Delta weekend flights were delayed by 15 minutes or more?",
+    "sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Delta Air Lines' AND EXTRACT(dow FROM f.flight_date) IN (0, 6) AND f.arr_delay_minutes >= 15",
+    "answer": "4,636 Delta weekend flights were delayed by 15 minutes or more."
+   }
+  ],
+  "final": "ok, and without the weekend restriction?",
+  "gold_sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Delta Air Lines' AND f.arr_delay_minutes >= 15",
+  "alternatives": []
+ },
+ {
+  "id": 9,
+  "kind": "swap entity (airport)",
+  "turns": [
+   {
+    "message": "What is the average departure delay at Atlanta?",
+    "standalone": "What is the average departure delay at Atlanta?",
+    "sql": "SELECT ROUND(AVG(dep_delay_minutes), 1) FROM flights WHERE origin = 'ATL' AND NOT cancelled",
+    "answer": "The average departure delay at Atlanta is 14.6 minutes."
+   }
+  ],
+  "final": "And at Chicago O'Hare?",
+  "gold_sql": "SELECT ROUND(AVG(dep_delay_minutes), 1) FROM flights WHERE origin = 'ORD' AND NOT cancelled",
+  "alternatives": []
+ },
+ {
+  "id": 10,
+  "kind": "pronoun + language switch",
+  "turns": [
+   {
+    "message": "Which airline has the most delayed flights?",
+    "standalone": "Which airline has the most delayed flights?",
+    "sql": "SELECT a.name, COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE f.arr_delay_minutes >= 15 GROUP BY 1 ORDER BY 2 DESC LIMIT 1",
+    "answer": "Southwest Airlines has the most delayed flights: 15,531."
+   }
+  ],
+  "final": "Et le taux d'annulation de cette compagnie ?",
+  "gold_sql": "SELECT ROUND(100.0 * AVG(f.cancelled::int), 2) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Southwest Airlines'",
+  "alternatives": [
+   "SELECT ROUND(100.0 * AVG(f.cancelled::int), 1) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Southwest Airlines'"
+  ]
+ },
+ {
+  "id": 11,
+  "kind": "positional reference",
+  "turns": [
+   {
+    "message": "What are the 3 busiest departure airports?",
+    "standalone": "What are the 3 busiest departure airports?",
+    "sql": "SELECT ap.name, COUNT(*) FROM flights f JOIN airports ap ON ap.iata_code = f.origin GROUP BY 1 ORDER BY 2 DESC LIMIT 3",
+    "answer": "The 3 busiest departure airports are Dallas Fort Worth International Airport, Denver International Airport and Hartsfield Jackson Atlanta International Airport."
+   }
+  ],
+  "final": "How many of the second one's flights were cancelled?",
+  "gold_sql": "SELECT COUNT(*) FROM flights WHERE origin = 'DEN' AND cancelled",
+  "alternatives": []
+ },
+ {
+  "id": 12,
+  "kind": "topic switch after a chain",
+  "turns": [
+   {
+    "message": "Which airline has the most delayed flights?",
+    "standalone": "Which airline has the most delayed flights?",
+    "sql": "SELECT a.name, COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE f.arr_delay_minutes >= 15 GROUP BY 1 ORDER BY 2 DESC LIMIT 1",
+    "answer": "Southwest Airlines has the most delayed flights: 15,531."
+   },
+   {
+    "message": "and for weekends only?",
+    "standalone": "Which airline has the most delayed flights on weekends?",
+    "sql": "SELECT a.name, COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE f.arr_delay_minutes >= 15 AND EXTRACT(dow FROM f.flight_date) IN (0, 6) GROUP BY 1 ORDER BY 2 DESC LIMIT 1",
+    "answer": "On weekends, Southwest Airlines has the most delayed flights: 4,866."
+   }
+  ],
+  "final": "What is the longest flight distance in miles?",
+  "gold_sql": "SELECT MAX(distance_miles) FROM flights",
+  "alternatives": []
+ },
+ {
+  "id": 13,
+  "kind": "refine previous chart",
+  "turns": [
+   {
+    "message": "fais un camembert représentatif de la part de marché de toutes les compagnies en terme de nombre de vols",
+    "standalone": "fais un camembert représentatif de la part de marché de toutes les compagnies en terme de nombre de vols",
+    "sql": "SELECT a.name, COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code GROUP BY 1 ORDER BY 2 DESC",
+    "answer": "Southwest Airlines has the largest share with 105,307 flights, followed by Delta and American."
+   }
+  ],
+  "final": "réduis moi ce camembert aux vols entre le 15 et le 20 janvier",
+  "gold_sql": "SELECT a.name, COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE f.flight_date BETWEEN '2025-01-15' AND '2025-01-20' GROUP BY 1 ORDER BY 2 DESC",
+  "alternatives": [
+   "SELECT a.name, COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE f.flight_date BETWEEN '2025-01-15' AND '2025-01-20' AND NOT f.cancelled GROUP BY 1 ORDER BY 2 DESC"
+  ]
+ },
+ {
+  "id": 14,
+  "kind": "topic switch after a refinement (no leaked dates)",
+  "turns": [
+   {
+    "message": "fais un camembert représentatif de la part de marché de toutes les compagnies en terme de nombre de vols",
+    "standalone": "fais un camembert représentatif de la part de marché de toutes les compagnies en terme de nombre de vols",
+    "sql": "SELECT a.name, COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code GROUP BY 1 ORDER BY 2 DESC",
+    "answer": "Southwest Airlines has the largest share with 105,307 flights, followed by Delta and American."
+   },
+   {
+    "message": "réduis moi ce camembert aux vols entre le 15 et le 20 janvier",
+    "standalone": "Fais un camembert de la part de marché de toutes les compagnies en nombre de vols entre le 15 et le 20 janvier",
+    "sql": "SELECT a.name, COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE f.flight_date BETWEEN '2025-01-15' AND '2025-01-20' GROUP BY 1 ORDER BY 2 DESC",
+    "answer": "Between January 15 and 20, Southwest Airlines has the largest share."
+   }
+  ],
+  "final": "il y a plus de vol le matin ou l'aprem a dallas?",
+  "gold_sql": "SELECT CASE WHEN dep_hour < 12 THEN 'Morning' ELSE 'Afternoon' END, COUNT(*) FROM flights WHERE origin IN ('DAL','DFW') GROUP BY 1",
+  "alternatives": [
+   "SELECT CASE WHEN dep_hour < 12 THEN 'Morning' ELSE 'Afternoon' END, COUNT(*) FROM flights WHERE origin IN ('DAL','DFW') AND dep_hour < 18 GROUP BY 1",
+   "SELECT CASE WHEN dep_hour < 12 THEN 'Morning' ELSE 'Afternoon' END, COUNT(*) FROM flights WHERE origin IN ('DAL','DFW') AND NOT cancelled GROUP BY 1"
+  ]
+ },
+ {
+  "id": 15,
+  "kind": "same comparison, other city",
+  "turns": [
+   {
+    "message": "Il y a plus de vols le matin ou l'après-midi à Dallas ?",
+    "standalone": "Il y a plus de vols le matin ou l'après-midi à Dallas ?",
+    "sql": "SELECT CASE WHEN dep_hour < 12 THEN 'Morning' ELSE 'Afternoon' END, COUNT(*) FROM flights WHERE origin IN ('DAL','DFW') GROUP BY 1",
+    "answer": "There are more flights in the afternoon (19,903) than in the morning (10,976) in Dallas."
+   }
+  ],
+  "final": "et a chicago?",
+  "gold_sql": "SELECT CASE WHEN dep_hour < 12 THEN 'Morning' ELSE 'Afternoon' END, COUNT(*) FROM flights WHERE origin IN ('ORD','MDW') GROUP BY 1",
+  "alternatives": [
+   "SELECT CASE WHEN dep_hour < 12 THEN 'Morning' ELSE 'Afternoon' END, COUNT(*) FROM flights WHERE origin IN ('ORD','MDW','RFD') GROUP BY 1",
+   "SELECT CASE WHEN dep_hour < 12 THEN 'Morning' ELSE 'Afternoon' END, COUNT(*) FROM flights WHERE origin IN ('ORD','MDW') AND NOT cancelled GROUP BY 1",
+   "SELECT CASE WHEN dep_hour < 12 THEN 'Morning' ELSE 'Afternoon' END, COUNT(*) FROM flights WHERE origin IN ('ORD','MDW','RFD') AND NOT cancelled GROUP BY 1"
+  ]
+ },
+ {
+  "id": 16,
+  "kind": "swap the grouped dimension",
+  "turns": [
+   {
+    "message": "Quel est le pourcentage de vols retardés de chaque compagnie ?",
+    "standalone": "Quel est le pourcentage de vols retardés de chaque compagnie ?",
+    "sql": "SELECT a.name, ROUND(100.0*AVG((f.arr_delay_minutes>=15)::int),1) AS delayed_pct FROM flights f JOIN airlines a ON a.code=f.airline_code WHERE f.arr_delay_minutes IS NOT NULL GROUP BY 1 ORDER BY 2 DESC",
+    "answer": "Frontier Airlines has the highest share of delayed flights, followed by ..."
+   }
+  ],
+  "final": "Ok et entre aeroports?",
+  "gold_sql": "SELECT ap.name, ROUND(100.0*AVG((f.arr_delay_minutes>=15)::int),1) FROM flights f JOIN airports ap ON ap.iata_code=f.origin WHERE f.arr_delay_minutes IS NOT NULL GROUP BY 1 ORDER BY 2 DESC",
+  "alternatives": [
+   "SELECT ap.name, ROUND(100.0*AVG((f.arr_delay_minutes>=15)::int),1) FROM flights f JOIN airports ap ON ap.iata_code=f.dest WHERE f.arr_delay_minutes IS NOT NULL GROUP BY 1 ORDER BY 2 DESC",
+   "SELECT ap.name, ROUND(100.0*AVG((f.arr_delay_minutes>=15)::int),1) FROM flights f JOIN airports ap ON ap.iata_code=f.origin WHERE f.arr_delay_minutes IS NOT NULL AND NOT f.cancelled GROUP BY 1 ORDER BY 2 DESC",
+   "SELECT ap.name, ROUND(100.0*AVG((f.arr_delay_minutes>=15)::int),1) FROM flights f JOIN airports ap ON ap.iata_code=f.dest WHERE f.arr_delay_minutes IS NOT NULL AND NOT f.cancelled GROUP BY 1 ORDER BY 2 DESC"
+  ]
+ }
+]

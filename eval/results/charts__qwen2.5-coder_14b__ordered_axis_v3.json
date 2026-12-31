@@ -1,0 +1,142 @@
+{
+ "model": "qwen2.5-coder:14b",
+ "label": "ordered_axis_v3",
+ "records": [
+  {
+   "id": 9,
+   "question": "Break down the cancellation causes for the 5 airlines with the most cancellations",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Cancellation causes for top 5 airlines",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "cancelled_flights",
+      "type": "quantitative",
+      "title": "Cancelled flights"
+     },
+     "y": {
+      "field": "cause",
+      "type": "nominal",
+      "title": "Cancellation cause"
+     },
+     "color": {
+      "field": "airline",
+      "type": "nominal",
+      "title": "Airline"
+     }
+    }
+   },
+   "seconds": 7.2
+  },
+  {
+   "id": 12,
+   "question": "Which departure states have the most late arrivals (over an hour)?",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Departure states with most late arrivals (over an hour)",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "late_flights",
+      "type": "quantitative",
+      "title": "Late flights"
+     },
+     "y": {
+      "field": "state",
+      "type": "nominal",
+      "sort": "-x",
+      "title": "State"
+     }
+    }
+   },
+   "seconds": 4.1
+  },
+  {
+   "id": 17,
+   "question": "Quels sont les retards en pourcent de toutes les compagnies en fonction des jours ?",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Delays as percentage of all flights by day",
+    "mark": "line",
+    "encoding": {
+     "x": {
+      "field": "day_name",
+      "type": "nominal",
+      "sort": [
+       "Monday",
+       "Tuesday",
+       "Wednesday",
+       "Thursday",
+       "Friday",
+       "Saturday",
+       "Sunday"
+      ],
+      "title": "Day of the week"
+     },
+     "y": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Delay percentage"
+     },
+     "color": {
+      "field": "name",
+      "type": "nominal",
+      "title": "Airline",
+      "scale": {
+       "scheme": "category20"
+      }
+     }
+    }
+   },
+   "seconds": 6.1
+  },
+  {
+   "id": 18,
+   "question": "fais un graphique des compagnies les plus busy en fonction des jours de la semaine",
+   "attempts": 1,
+   "status": "correct",
+   "reason": "ok",
+   "spec": {
+    "title": "Busiest airlines by day of the week",
+    "mark": "line",
+    "encoding": {
+     "x": {
+      "field": "day_name",
+      "type": "ordinal",
+      "title": "Day of the week",
+      "sort": [
+       "Monday",
+       "Tuesday",
+       "Wednesday",
+       "Thursday",
+       "Friday",
+       "Saturday",
+       "Sunday"
+      ]
+     },
+     "y": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Number of flights"
+     },
+     "color": {
+      "field": "name",
+      "type": "nominal",
+      "title": "Airline",
+      "scale": {
+       "scheme": "category20"
+      }
+     }
+    }
+   },
+   "seconds": 5.8
+  }
+ ]
+}

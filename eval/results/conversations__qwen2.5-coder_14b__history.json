@@ -1,0 +1,114 @@
+{
+ "model": "qwen2.5-coder:14b",
+ "memory": "history",
+ "records": [
+  {
+   "id": 1,
+   "kind": "swap entity, keep constraints",
+   "final": "what about United instead?",
+   "sql": "SELECT COUNT(*) AS delayed_flights\nFROM flights f\nJOIN airlines a ON a.code = f.airline_code\nWHERE a.name = 'United Airlines' AND f.arr_delay_minutes >= 15 AND NOT f.cancelled;",
+   "understood_as": "what about United instead?",
+   "status": "wrong",
+   "seconds": 5.0
+  },
+  {
+   "id": 2,
+   "kind": "change one constraint after a swap",
+   "final": "and on weekdays instead?",
+   "sql": "SELECT ROUND(AVG(arr_delay_minutes), 1) AS avg_arrival_delay\nFROM flights WHERE dest = 'ORD' AND NOT cancelled AND EXTRACT(DOW FROM flight_date) < 5;",
+   "understood_as": "and on weekdays instead?",
+   "status": "wrong",
+   "seconds": 2.4
+  },
+  {
+   "id": 3,
+   "kind": "use a value from the answer",
+   "final": "and how many of those flights were delayed by 15 minutes or more?",
+   "sql": "SELECT COUNT(*) AS delayed_flights\nFROM flights WHERE dest = 'ORD' AND arr_delay_minutes >= 15 AND NOT cancelled;",
+   "understood_as": "and how many of those flights were delayed by 15 minutes or more?",
+   "status": "wrong",
+   "seconds": 1.9
+  },
+  {
+   "id": 4,
+   "kind": "swap entity",
+   "final": "Et pour United ?",
+   "sql": "SELECT ROUND(AVG(arr_delay_minutes), 1) AS avg_arrival_delay\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE a.name = 'United Airlines' AND NOT cancelled;",
+   "understood_as": "Et pour United ?",
+   "status": "correct",
+   "seconds": 2.5
+  },
+  {
+   "id": 5,
+   "kind": "pronoun",
+   "final": "Et quelle est la distance moyenne de ses vols ?",
+   "sql": "SELECT AVG(distance_miles) AS avg_distance_miles\nFROM flights WHERE airline_code = 'WN' AND NOT cancelled;",
+   "understood_as": "Et quelle est la distance moyenne de ses vols ?",
+   "status": "correct",
+   "seconds": 1.7
+  },
+  {
+   "id": 6,
+   "kind": "topic switch",
+   "final": "Quel est le retard moyen au départ de Seattle ?",
+   "sql": "SELECT ROUND(AVG(dep_delay_minutes), 1) AS avg_departure_delay\nFROM flights WHERE origin = 'SEA' AND NOT cancelled;",
+   "understood_as": "Quel est le retard moyen au départ de Seattle ?",
+   "status": "correct",
+   "seconds": 1.9
+  },
+  {
+   "id": 7,
+   "kind": "add a constraint three times",
+   "final": "et seulement les annulés ?",
+   "sql": "SELECT COUNT(*) AS cancelled_flights\nFROM flights\nWHERE dest = 'ORD' AND NOT cancelled AND scheduled_dep_time < '12:00:00';",
+   "understood_as": "et seulement les annulés ?",
+   "status": "wrong",
+   "seconds": 2.1
+  },
+  {
+   "id": 8,
+   "kind": "remove a constraint",
+   "final": "ok, and without the weekend restriction?",
+   "sql": "SELECT COUNT(*) AS delayed_flights\nFROM flights WHERE airline_code = 'DL' AND arr_delay_minutes >= 15 AND NOT cancelled;",
+   "understood_as": "ok, and without the weekend restriction?",
+   "status": "correct",
+   "seconds": 1.9
+  },
+  {
+   "id": 9,
+   "kind": "swap entity (airport)",
+   "final": "And at Chicago O'Hare?",
+   "sql": "SELECT ROUND(AVG(dep_delay_minutes), 1) AS avg_departure_delay\nFROM flights WHERE origin = 'ATL' AND NOT cancelled;",
+   "understood_as": "And at Chicago O'Hare?",
+   "status": "wrong",
+   "seconds": 2.0
+  },
+  {
+   "id": 10,
+   "kind": "pronoun + language switch",
+   "final": "Et le taux d'annulation de cette compagnie ?",
+   "sql": "SELECT ROUND((SUM(CAST(cancelled AS INTEGER)) * 100.0 / COUNT(*)), 1) AS cancellation_rate\nFROM flights WHERE airline_code = 'WN';",
+   "understood_as": "Et le taux d'annulation de cette compagnie ?",
+   "status": "wrong",
+   "seconds": 3.8
+  },
+  {
+   "id": 11,
+   "kind": "positional reference",
+   "final": "How many of the second one's flights were cancelled?",
+   "sql": "SELECT COUNT(*) AS cancelled_flights\nFROM flights WHERE dest = 'DEN' AND cancelled;",
+   "understood_as": "How many of the second one's flights were cancelled?",
+   "status": "wrong",
+   "seconds": 1.5
+  },
+  {
+   "id": 12,
+   "kind": "topic switch after a chain",
+   "final": "What is the longest flight distance in miles?",
+   "sql": "SELECT MAX(distance_miles) AS longest_flight_distance\nFROM flights WHERE NOT cancelled;",
+   "understood_as": "What is the longest flight distance in miles?",
+   "status": "correct",
+   "seconds": 1.5
+  }
+ ]
+}

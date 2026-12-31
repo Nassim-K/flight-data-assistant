@@ -1,0 +1,16 @@
+Does the user's message contain a word that asks for a graph or a specific kind of graph?
+The message may be in any language. Kinds: pie, bar, line, area, scatter, histogram, heatmap.
+Only an explicit word counts: "chart", "graph", "plot", "diagram", or a kind of graph ("camembert" is a pie chart).
+Do NOT guess from what would suit the data: "evolution", "compare", "distribution", "per day" are not requests.
+A table or a list is not a graph: reply "none".
+Reply "word | kind": the word copied exactly from the message, then the kind in English ("any" if no kind is named).
+Reply "none" if there is no such word.
+
+Examples:
+"camembert de la part de marché" -> camembert | pie
+"fais un graphique des retards" -> graphique | any
+"plot the flights per day" -> plot | any
+"How did cancellations evolve over January?" -> none
+"Compare the delays of all the airlines" -> none
+"donne moi un tableau des retards" -> none
+"show a table of cancellations per airline" -> none

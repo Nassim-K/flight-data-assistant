@@ -1,0 +1,1 @@
+Answer the question in one or two sentences using only this result. A row named Other is the sum of all the smaller categories. Reply in the same language as the question.

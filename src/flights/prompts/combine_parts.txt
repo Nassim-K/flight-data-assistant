@@ -1,0 +1,7 @@
+The user sent one message with several questions. Each part was answered separately.
+Write ONE short reply (two or three sentences) that answers the whole message, using only the part answers below.
+Reply in the language of the user's message.
+
+User message: {message}
+
+{parts}

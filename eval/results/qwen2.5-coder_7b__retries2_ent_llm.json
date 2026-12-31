@@ -1,0 +1,626 @@
+{
+ "model": "qwen2.5-coder:7b",
+ "label": "retries2_ent_llm",
+ "records": [
+  {
+   "id": 1,
+   "lang": "en",
+   "difficulty": "easy",
+   "tags": [],
+   "question": "How many flights are in the dataset?",
+   "sql": "SELECT COUNT(*) AS total_flights FROM flights;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.1
+  },
+  {
+   "id": 2,
+   "lang": "fr",
+   "difficulty": "easy",
+   "tags": [],
+   "question": "Combien de vols ont été annulés ?",
+   "sql": "SELECT COUNT(*) AS cancelled_flights\nFROM flights WHERE cancelled;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 0.6
+  },
+  {
+   "id": 3,
+   "lang": "en",
+   "difficulty": "easy",
+   "tags": [],
+   "question": "How many airlines are in the data?",
+   "sql": "SELECT COUNT(*) AS num_airlines FROM airlines;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 0.4
+  },
+  {
+   "id": 4,
+   "lang": "fr",
+   "difficulty": "easy",
+   "tags": [],
+   "question": "Quelle est la distance moyenne d'un vol, en kilomètres ?",
+   "sql": "SELECT AVG(distance_miles) * 1.60934 AS avg_distance_km\nFROM flights;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 0.8
+  },
+  {
+   "id": 5,
+   "lang": "en",
+   "difficulty": "easy",
+   "tags": [],
+   "question": "How many flights departed from Atlanta?",
+   "sql": "SELECT COUNT(*) AS flights_from_atlanta\nFROM flights WHERE origin = 'ATL';",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 0.7
+  },
+  {
+   "id": 6,
+   "lang": "fr",
+   "difficulty": "easy",
+   "tags": [],
+   "question": "Combien de vols ont été déroutés ?",
+   "sql": "SELECT COUNT(*) AS diverted_flights\nFROM flights WHERE diverted;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 0.6
+  },
+  {
+   "id": 7,
+   "lang": "en",
+   "difficulty": "easy",
+   "tags": [],
+   "question": "What is the longest flight distance in miles?",
+   "sql": "SELECT MAX(distance_miles) AS longest_flight_distance\nFROM flights;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 0.6
+  },
+  {
+   "id": 8,
+   "lang": "fr",
+   "difficulty": "easy",
+   "tags": [],
+   "question": "Combien de vols Southwest Airlines ont été effectués ?",
+   "sql": "SELECT COUNT(*) AS southwest_flights\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE a.name = 'Southwest Airlines';",
+   "attempts": 1,
+   "status": "wrong",
+   "seconds": 1.1
+  },
+  {
+   "id": 9,
+   "lang": "en",
+   "difficulty": "easy",
+   "tags": [],
+   "question": "How many flights took place on January 15, 2025?",
+   "sql": "SELECT COUNT(*) AS total_flights\nFROM flights WHERE flight_date = '2025-01-15';",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 0.8
+  },
+  {
+   "id": 10,
+   "lang": "fr",
+   "difficulty": "easy",
+   "tags": [],
+   "question": "Combien d'aéroports de départ différents y a-t-il ?",
+   "sql": "SELECT COUNT(DISTINCT origin) AS distinct_departure_airports\nFROM flights;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 0.7
+  },
+  {
+   "id": 11,
+   "lang": "en",
+   "difficulty": "medium",
+   "tags": [],
+   "question": "Which airline has the most delayed flights?",
+   "sql": "SELECT a.name, COUNT(*) AS delayed_flights\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE f.arr_delay_minutes >= 15 AND NOT cancelled GROUP BY a.name ORDER BY delayed_flights DESC LIMIT 1;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.3
+  },
+  {
+   "id": 12,
+   "lang": "fr",
+   "difficulty": "medium",
+   "tags": [],
+   "question": "Quelle compagnie a le plus gros retard moyen à l'arrivée ?",
+   "sql": "SELECT a.name, AVG(f.arr_delay_minutes) AS avg_arrival_delay\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE f.arr_delay_minutes >= 15 AND NOT f.cancelled\nGROUP BY a.name\nORDER BY avg_arrival_delay DESC LIMIT 1;",
+   "attempts": 1,
+   "status": "wrong",
+   "seconds": 1.5
+  },
+  {
+   "id": 13,
+   "lang": "en",
+   "difficulty": "medium",
+   "tags": [],
+   "question": "What are the 5 busiest origin airports?",
+   "sql": "SELECT a.name, COUNT(*) AS flight_count\nFROM flights f JOIN airports a ON a.iata_code = f.origin\nGROUP BY a.name\nORDER BY flight_count DESC\nLIMIT 5;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.2
+  },
+  {
+   "id": 14,
+   "lang": "fr",
+   "difficulty": "medium",
+   "tags": [],
+   "question": "Quelle compagnie annule la plus grande part de ses vols ?",
+   "sql": "SELECT a.name, ROUND(COUNT(*) FILTER (WHERE cancelled) * 100.0 / COUNT(*), 2) AS cancellation_rate\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nGROUP BY a.name ORDER BY cancellation_rate DESC LIMIT 1;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.5
+  },
+  {
+   "id": 15,
+   "lang": "en",
+   "difficulty": "medium",
+   "tags": [],
+   "question": "What is the average departure delay at Chicago O'Hare?",
+   "sql": "SELECT ROUND(AVG(dep_delay_minutes), 1) AS avg_departure_delay\nFROM flights WHERE dest = 'ORD' AND NOT cancelled;",
+   "attempts": 1,
+   "status": "wrong",
+   "seconds": 1.0
+  },
+  {
+   "id": 16,
+   "lang": "en",
+   "difficulty": "medium",
+   "tags": [],
+   "question": "How many flights were cancelled because of weather?",
+   "sql": "SELECT COUNT(*) AS cancelled_flights\nFROM flights WHERE cancellation_code = 'B' AND cancelled;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 0.7
+  },
+  {
+   "id": 17,
+   "lang": "fr",
+   "difficulty": "medium",
+   "tags": [],
+   "question": "Combien de vols de Los Angeles à New York JFK ?",
+   "sql": "SELECT COUNT(*) AS total_flights\nFROM flights\nWHERE (origin = 'LAX' AND dest IN ('JFK', 'LGA')) OR (origin IN ('JFK', 'LGA') AND dest = 'LAX');",
+   "attempts": 1,
+   "status": "wrong",
+   "seconds": 1.5
+  },
+  {
+   "id": 18,
+   "lang": "en",
+   "difficulty": "medium",
+   "tags": [],
+   "question": "What is the average arrival delay on weekends?",
+   "sql": "SELECT AVG(arr_delay_minutes) AS avg_arrival_delay\nFROM flights\nWHERE EXTRACT(DOW FROM flight_date) IN (0, 6) AND NOT cancelled;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.0
+  },
+  {
+   "id": 19,
+   "lang": "fr",
+   "difficulty": "medium",
+   "tags": [],
+   "question": "Quel jour a eu le plus de vols annulés ?",
+   "sql": "SELECT flight_date, COUNT(*) AS cancelled_flights\nFROM flights WHERE cancelled GROUP BY flight_date ORDER BY cancelled_flights DESC LIMIT 1;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 0.9
+  },
+  {
+   "id": 20,
+   "lang": "en",
+   "difficulty": "medium",
+   "tags": [],
+   "question": "What share of flights are delayed?",
+   "sql": "SELECT ROUND(SUM(CASE WHEN arr_delay_minutes >= 15 THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS delayed_percentage\nFROM flights WHERE NOT cancelled;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.2
+  },
+  {
+   "id": 21,
+   "lang": "fr",
+   "difficulty": "hard",
+   "tags": [],
+   "question": "Quel jour de la semaine a le pire retard moyen à l'arrivée à Atlanta ?",
+   "sql": "SELECT TO_CHAR(f.flight_date, 'Day') AS day_of_week, AVG(f.arr_delay_minutes) AS avg_arrival_delay\nFROM flights f\nJOIN airports a ON a.iata_code = f.dest\nWHERE f.dest = 'ATL' AND NOT f.cancelled\nGROUP BY day_of_week\nORDER BY avg_arrival_delay DESC\nLIMIT 1;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.8
+  },
+  {
+   "id": 22,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [],
+   "question": "What are the 3 most frequent routes?",
+   "sql": "SELECT origin, dest, COUNT(*) AS frequency\nFROM flights\nGROUP BY origin, dest\nORDER BY frequency DESC\nLIMIT 3;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.0
+  },
+  {
+   "id": 23,
+   "lang": "fr",
+   "difficulty": "hard",
+   "tags": [],
+   "question": "Quel est le pourcentage de vols retardés pour chaque compagnie ?",
+   "sql": "SELECT a.name, \n       ROUND(COUNT(CASE WHEN arr_delay_minutes >= 15 THEN 1 ELSE NULL END) * 100.0 / COUNT(*), 2) AS delayed_percentage\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE NOT cancelled GROUP BY a.name;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.7
+  },
+  {
+   "id": 24,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [],
+   "question": "Which airline has the most minutes of weather delay?",
+   "sql": "SELECT a.name, SUM(weather_delay) AS total_weather_delay\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE weather_delay IS NOT NULL AND NOT cancelled\nGROUP BY a.name\nORDER BY total_weather_delay DESC\nLIMIT 1;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.3
+  },
+  {
+   "id": 25,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [],
+   "question": "Which 5 departure states have the most flights arriving more than an hour late?",
+   "sql": "SELECT origin_state, COUNT(*) AS late_flights\nFROM flights\nWHERE arr_delay_minutes > 60 AND NOT cancelled\nGROUP BY origin_state\nORDER BY late_flights DESC\nLIMIT 5;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.1
+  },
+  {
+   "id": 26,
+   "lang": "fr",
+   "difficulty": "hard",
+   "tags": [],
+   "question": "Parmi les vols Delta, quel aéroport de départ a le pire retard moyen au départ, en ne comptant que les aéroports avec au moins 500 vols Delta ?",
+   "sql": "SELECT a.name, AVG(dep_delay_minutes) AS avg_departure_delay\nFROM flights f\nJOIN airlines a ON a.code = f.airline_code\nJOIN airports ap ON ap.iata_code = f.origin\nWHERE f.airline_code = 'DL' AND ap.iata_code IN ('ATL', 'CLT', 'MCO', 'RDU', 'SFO')\nGROUP BY a.name, ap.name\nHAVING COUNT(*) >= 500\nORDER BY avg_departure_delay DESC\nLIMIT 1;",
+   "attempts": 1,
+   "status": "wrong",
+   "seconds": 2.5
+  },
+  {
+   "id": 27,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [],
+   "question": "How much longer are evening flights (scheduled departure 18:00 or later) delayed on arrival than morning flights (scheduled departure before 12:00), on average?",
+   "sql": "SELECT \n    AVG(CASE WHEN scheduled_dep_time < '12:00' THEN arr_delay_minutes ELSE NULL END) - \n    AVG(CASE WHEN scheduled_dep_time >= '18:00' THEN arr_delay_minutes ELSE NULL END) AS avg_delay_difference\nFROM flights WHERE NOT cancelled;",
+   "attempts": 1,
+   "status": "wrong",
+   "seconds": 1.5
+  },
+  {
+   "id": 28,
+   "lang": "fr",
+   "difficulty": "hard",
+   "tags": [],
+   "question": "Combien de vols ont eu un retard à l'arrivée supérieur au retard moyen à l'arrivée de leur propre compagnie ?",
+   "sql": "SELECT COUNT(*) AS flights_above_avg_delay\nFROM flights f\nWHERE arr_delay_minutes > (\n    SELECT AVG(arr_delay_minutes)\n    FROM (\n        SELECT arr_delay_minutes\n        FROM flights f2\n        WHERE f2.airline_code = f.airline_code AND NOT f2.cancelled\n        LIMIT 100000\n    ) subquery\n);",
+   "attempts": 3,
+   "status": "error",
+   "error": "Estimated query cost 6.45e+09 exceeds the limit of 1e+06.",
+   "seconds": 4.4
+  },
+  {
+   "id": 29,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [],
+   "question": "Which airlines have a cancellation rate above the overall rate?",
+   "sql": "WITH overall_rate AS (\n    SELECT AVG(cancelled::int) AS overall_cancel_rate\n    FROM flights\n)\nSELECT a.name, AVG(f.cancelled::int) AS airline_cancel_rate\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nGROUP BY a.name\nHAVING AVG(f.cancelled::int) > (SELECT overall_cancel_rate FROM overall_rate);",
+   "attempts": 2,
+   "status": "correct",
+   "seconds": 3.3
+  },
+  {
+   "id": 30,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [],
+   "question": "How many flights left more than 30 minutes late but still arrived early?",
+   "sql": "SELECT COUNT(*) AS flights_late_arrived_early\nFROM flights\nWHERE arr_delay_minutes < 0 AND dep_delay_minutes > 30;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.0
+  },
+  {
+   "id": 31,
+   "lang": "en",
+   "difficulty": "medium",
+   "tags": [
+    "entity"
+   ],
+   "question": "How many flights landed in Denver?",
+   "sql": "SELECT COUNT(*) AS flights_landed_in_denver\nFROM flights WHERE dest = 'DEN';",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 0.7
+  },
+  {
+   "id": 32,
+   "lang": "fr",
+   "difficulty": "medium",
+   "tags": [
+    "entity"
+   ],
+   "question": "Combien de vols sont partis de Seattle ?",
+   "sql": "SELECT COUNT(*) AS departure_flights\nFROM flights WHERE origin = 'SEA';",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 0.7
+  },
+  {
+   "id": 33,
+   "lang": "en",
+   "difficulty": "medium",
+   "tags": [
+    "entity"
+   ],
+   "question": "How many flights departed from O'Hare?",
+   "sql": "SELECT COUNT(*) AS flights_from_ohare\nFROM flights WHERE origin = 'ORD';",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 0.8
+  },
+  {
+   "id": 34,
+   "lang": "en",
+   "difficulty": "medium",
+   "tags": [
+    "entity"
+   ],
+   "question": "What is the average departure delay at JFK?",
+   "sql": "SELECT AVG(dep_delay_minutes) AS avg_departure_delay\nFROM flights WHERE origin = 'JFK' AND NOT cancelled;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 0.8
+  },
+  {
+   "id": 35,
+   "lang": "fr",
+   "difficulty": "medium",
+   "tags": [
+    "entity"
+   ],
+   "question": "Combien de vols ont atterri à Phoenx ?",
+   "sql": "SELECT COUNT(*) AS total_flights\nFROM flights WHERE dest = 'PHX';",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 0.7
+  },
+  {
+   "id": 36,
+   "lang": "en",
+   "difficulty": "medium",
+   "tags": [
+    "entity"
+   ],
+   "question": "How many flights departed from New York?",
+   "sql": "SELECT COUNT(*) AS flights_from_new_york\nFROM flights\nWHERE origin IN ('JFK', 'LGA');",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 0.9
+  },
+  {
+   "id": 37,
+   "lang": "fr",
+   "difficulty": "medium",
+   "tags": [
+    "entity"
+   ],
+   "question": "Combien de vols JetBlue ont été annulés ?",
+   "sql": "SELECT COUNT(*) AS cancelled_flights\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE a.name = 'JetBlue Airways' AND f.cancelled;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.1
+  },
+  {
+   "id": 38,
+   "lang": "en",
+   "difficulty": "medium",
+   "tags": [
+    "entity"
+   ],
+   "question": "What is the cancellation rate of Southwest?",
+   "sql": "SELECT AVG(CAST(cancelled AS INTEGER)) AS cancellation_rate\nFROM flights\nWHERE airline_code = 'WN' AND origin IN ('OTH', 'ABY', 'RKS', 'RSW');",
+   "attempts": 2,
+   "status": "wrong",
+   "seconds": 2.1
+  },
+  {
+   "id": 39,
+   "lang": "fr",
+   "difficulty": "medium",
+   "tags": [
+    "entity"
+   ],
+   "question": "Quel est le retard moyen à l'arrivée des vols United vers San Francisco ?",
+   "sql": "SELECT ROUND(AVG(arr_delay_minutes), 1) AS avg_arrival_delay\nFROM flights\nJOIN airlines ON airlines.code = flights.airline_code\nWHERE flights.dest = 'SFO' AND airlines.name = 'United Airlines' AND NOT cancelled;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.4
+  },
+  {
+   "id": 40,
+   "lang": "en",
+   "difficulty": "medium",
+   "tags": [
+    "entity"
+   ],
+   "question": "How many Alaska flights went from Seattle to Los Angeles?",
+   "sql": "SELECT COUNT(*) AS alaska_flights_seattle_to_lax\nFROM flights\nJOIN airlines ON flights.airline_code = airlines.code\nWHERE (flights.origin = 'SEA' AND flights.dest = 'LAX') AND airlines.name = 'Alaska Airlines';",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.5
+  },
+  {
+   "id": 41,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [
+    "temporal"
+   ],
+   "question": "How many flights were cancelled between January 10 and January 15?",
+   "sql": "SELECT COUNT(*) AS cancelled_flights\nFROM flights\nWHERE cancelled AND flight_date BETWEEN '2025-01-10' AND '2025-01-15';",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.1
+  },
+  {
+   "id": 42,
+   "lang": "fr",
+   "difficulty": "hard",
+   "tags": [
+    "temporal"
+   ],
+   "question": "Quel est le retard moyen à l'arrivée pendant la première semaine de janvier ?",
+   "sql": "SELECT AVG(arr_delay_minutes) AS avg_arrival_delay\nFROM flights WHERE flight_date BETWEEN '2025-01-01' AND '2025-01-07' AND NOT cancelled;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.2
+  },
+  {
+   "id": 43,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [
+    "temporal"
+   ],
+   "question": "How many flights were there on Fridays?",
+   "sql": "SELECT COUNT(*) AS flights_on_fridays\nFROM flights WHERE EXTRACT(DOW FROM flight_date) = 5;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 0.9
+  },
+  {
+   "id": 44,
+   "lang": "fr",
+   "difficulty": "hard",
+   "tags": [
+    "temporal",
+    "entity"
+   ],
+   "question": "Combien de vols Delta sont partis d'Atlanta entre le 5 et le 12 janvier ?",
+   "sql": "SELECT COUNT(*) AS delta_flights\nFROM flights\nJOIN airlines ON airlines.code = flights.airline_code\nWHERE (flights.origin = 'ATL' OR flights.origin = 'ESC')\n  AND airlines.name = 'Delta Air Lines'\n  AND flight_date BETWEEN '2025-01-05' AND '2025-01-12';",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 2.0
+  },
+  {
+   "id": 45,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [
+    "temporal"
+   ],
+   "question": "What is the average arrival delay for flights scheduled to leave after 6 PM on weekdays?",
+   "sql": "SELECT AVG(arr_delay_minutes) AS avg_arrival_delay\nFROM flights\nWHERE scheduled_dep_time > '18:00:00' AND EXTRACT(ISODOW FROM flight_date) BETWEEN 2 AND 6 AND NOT cancelled;",
+   "attempts": 1,
+   "status": "wrong",
+   "seconds": 1.3
+  },
+  {
+   "id": 46,
+   "lang": "fr",
+   "difficulty": "hard",
+   "tags": [
+    "temporal"
+   ],
+   "question": "Quel jour de janvier a eu le plus grand retard moyen au départ ?",
+   "sql": "SELECT flight_date, ROUND(AVG(dep_delay_minutes), 1) AS avg_departure_delay\nFROM flights WHERE NOT cancelled\nGROUP BY flight_date\nORDER BY avg_departure_delay DESC LIMIT 1;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.2
+  },
+  {
+   "id": 47,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [
+    "temporal"
+   ],
+   "question": "How many percentage points higher was the cancellation rate in the first half of January (1st to 15th) than in the second half (16th to 31st)?",
+   "sql": "SELECT \n    (AVG(CASE WHEN flight_date BETWEEN '2025-01-01' AND '2025-01-15' THEN 1 ELSE 0 END) -\n     AVG(CASE WHEN flight_date BETWEEN '2025-01-16' AND '2025-01-31' THEN 1 ELSE 0 END)) * 100 / \n    AVG(CASE WHEN flight_date BETWEEN '2025-01-16' AND '2025-01-31' THEN 1 ELSE 0 END) AS percentage_increase\nFROM flights;",
+   "attempts": 2,
+   "status": "wrong",
+   "seconds": 5.6
+  },
+  {
+   "id": 48,
+   "lang": "fr",
+   "difficulty": "hard",
+   "tags": [
+    "temporal"
+   ],
+   "question": "Quelle compagnie a eu le plus de vols annulés le 10 janvier ?",
+   "sql": "SELECT a.name, COUNT(*) AS cancelled_flights\nFROM flights f JOIN airlines a ON a.code = f.airline_code\nWHERE f.flight_date = '2025-01-10' AND f.cancelled\nGROUP BY a.name ORDER BY cancelled_flights DESC LIMIT 1;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.5
+  },
+  {
+   "id": 49,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [
+    "temporal",
+    "entity"
+   ],
+   "question": "What is the busiest day of the week for departures from Denver?",
+   "sql": "SELECT flight_date, COUNT(*) AS departure_count\nFROM flights\nWHERE origin = 'DEN' AND NOT cancelled\nGROUP BY flight_date\nORDER BY departure_count DESC\nLIMIT 1;",
+   "attempts": 1,
+   "status": "wrong",
+   "seconds": 1.1
+  },
+  {
+   "id": 50,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [
+    "temporal",
+    "entity"
+   ],
+   "question": "How many flights from O'Hare to Atlanta were delayed by more than 30 minutes in the first half of January?",
+   "sql": "SELECT COUNT(*) AS delayed_flights\nFROM flights\nWHERE (origin = 'ORD' AND dest = 'ATL') AND arr_delay_minutes > 30 AND flight_date BETWEEN '2025-01-01' AND '2025-01-15';",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.6
+  },
+  {
+   "id": 51,
+   "lang": "fr",
+   "difficulty": "hard",
+   "tags": [
+    "temporal"
+   ],
+   "question": "Combien de vols ont été annulés pendant la dernière semaine de janvier ?",
+   "sql": "SELECT COUNT(*) AS cancelled_flights\nFROM flights\nWHERE cancelled AND flight_date BETWEEN '2025-01-26' AND '2025-01-31';",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.1
+  },
+  {
+   "id": 52,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [
+    "temporal"
+   ],
+   "question": "At which hour of the day are the most flights scheduled to depart?",
+   "sql": "SELECT scheduled_dep_time, COUNT(*) AS num_flights\nFROM flights\nGROUP BY scheduled_dep_time\nORDER BY num_flights DESC\nLIMIT 1;",
+   "attempts": 1,
+   "status": "wrong",
+   "seconds": 1.0
+  }
+ ]
+}

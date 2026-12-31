@@ -1,0 +1,1 @@
+Use the conversation only if the new message refers to it. Then treat the new message as an edit of the most recent question: keep every condition of the most recent question unless the user changes or removes it, and use exact names or values from the answers. If the new message is a new topic, ignore the conversation.

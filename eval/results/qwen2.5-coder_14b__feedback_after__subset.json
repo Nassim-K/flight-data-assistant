@@ -1,0 +1,33 @@
+{
+ "model": "qwen2.5-coder:14b",
+ "label": "feedback_after",
+ "records": [
+  {
+   "id": 53,
+   "lang": "fr",
+   "difficulty": "medium",
+   "tags": [
+    "entity",
+    "feedback"
+   ],
+   "question": "Il y a-t-il plus de vols le matin ou l'après-midi à Dallas ?",
+   "sql": "SELECT \n    CASE \n        WHEN EXTRACT(HOUR FROM scheduled_dep_time) < 12 THEN 'Morning'\n        ELSE 'Afternoon'\n    END AS time_of_day,\n    COUNT(*) AS flight_count\nFROM flights\nWHERE origin IN ('DAL', 'DFW') AND NOT cancelled\nGROUP BY time_of_day;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 5.5
+  },
+  {
+   "id": 54,
+   "lang": "fr",
+   "difficulty": "hard",
+   "tags": [
+    "feedback"
+   ],
+   "question": "Quelle est la route la plus populaire et celle la moins populaire ?",
+   "sql": "(SELECT origin, dest, COUNT(*) AS route_count\nFROM flights WHERE NOT cancelled\nGROUP BY origin, dest\nORDER BY route_count DESC LIMIT 1)\nUNION ALL\n(SELECT origin, dest, COUNT(*) AS route_count\nFROM flights WHERE NOT cancelled\nGROUP BY origin, dest\nORDER BY route_count ASC LIMIT 1);",
+   "attempts": 2,
+   "status": "wrong",
+   "seconds": 6.1
+  }
+ ]
+}

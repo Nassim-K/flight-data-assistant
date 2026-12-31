@@ -1,0 +1,369 @@
+[
+ {
+  "id": 1,
+  "question": "How did the number of flights change over January?",
+  "sql": "SELECT flight_date, COUNT(*) AS flights FROM flights GROUP BY 1 ORDER BY 1",
+  "accept": [
+   {
+    "marks": [
+     "line",
+     "area"
+    ],
+    "channels": {
+     "x": "flight_date",
+     "y": "flights"
+    }
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "question": "How did cancellations evolve each day for Delta, United and American?",
+  "sql": "SELECT f.flight_date, a.name AS airline, COUNT(*) AS cancelled_flights FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE f.cancelled AND a.name IN ('Delta Air Lines','United Airlines','American Airlines') GROUP BY 1,2 ORDER BY 1",
+  "accept": [
+   {
+    "marks": [
+     "line",
+     "area"
+    ],
+    "channels": {
+     "x": "flight_date",
+     "y": "cancelled_flights",
+     "color": "airline"
+    }
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "question": "Which airlines are the least punctual?",
+  "sql": "SELECT a.name AS airline, ROUND(AVG(f.arr_delay_minutes),1) AS avg_arrival_delay FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE NOT f.cancelled GROUP BY 1 ORDER BY 2 DESC",
+  "accept": [
+   {
+    "marks": [
+     "bar"
+    ],
+    "channels": {
+     "x": "airline",
+     "y": "avg_arrival_delay"
+    },
+    "swap_xy": true
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "question": "Compare the 10 busiest departure airports",
+  "sql": "SELECT ap.name AS airport, COUNT(*) AS departures FROM flights f JOIN airports ap ON ap.iata_code = f.origin GROUP BY 1 ORDER BY 2 DESC LIMIT 10",
+  "accept": [
+   {
+    "marks": [
+     "bar"
+    ],
+    "channels": {
+     "x": "airport",
+     "y": "departures"
+    },
+    "swap_xy": true
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "question": "When during the day do most flights depart?",
+  "sql": "SELECT EXTRACT(hour FROM scheduled_dep_time)::int AS hour, COUNT(*) AS flights FROM flights GROUP BY 1 ORDER BY 1",
+  "accept": [
+   {
+    "marks": [
+     "bar",
+     "line",
+     "area"
+    ],
+    "channels": {
+     "x": "hour",
+     "y": "flights"
+    }
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "question": "Why do flights get cancelled?",
+  "sql": "SELECT CASE cancellation_code WHEN 'A' THEN 'Carrier' WHEN 'B' THEN 'Weather' WHEN 'C' THEN 'Air traffic system' ELSE 'Security' END AS cause, COUNT(*) AS cancelled_flights FROM flights WHERE cancelled GROUP BY 1",
+  "accept": [
+   {
+    "marks": [
+     "arc"
+    ],
+    "channels": {
+     "theta": "cancelled_flights",
+     "color": "cause"
+    }
+   },
+   {
+    "marks": [
+     "bar"
+    ],
+    "channels": {
+     "x": "cause",
+     "y": "cancelled_flights"
+    },
+    "swap_xy": true
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "question": "Is there a link between distance and delay on the busiest routes?",
+  "sql": "SELECT origin||'-'||dest AS route, MAX(distance_miles) AS distance, ROUND(AVG(arr_delay_minutes),1) AS avg_delay FROM flights WHERE NOT cancelled GROUP BY origin, dest HAVING COUNT(*) > 300",
+  "accept": [
+   {
+    "marks": [
+     "point",
+     "circle"
+    ],
+    "channels": {
+     "x": "distance",
+     "y": "avg_delay"
+    }
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "question": "When are delays the worst, by weekday and hour?",
+  "sql": "SELECT TRIM(TO_CHAR(flight_date,'Day')) AS weekday, EXTRACT(hour FROM scheduled_dep_time)::int AS hour, ROUND(AVG(dep_delay_minutes),1) AS avg_delay FROM flights WHERE NOT cancelled GROUP BY 1,2",
+  "accept": [
+   {
+    "marks": [
+     "rect"
+    ],
+    "channels": {
+     "x": "hour",
+     "y": "weekday",
+     "color": "avg_delay"
+    },
+    "swap_xy": true
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "question": "Break down the cancellation causes for the 5 airlines with the most cancellations",
+  "sql": "SELECT a.name AS airline, CASE f.cancellation_code WHEN 'A' THEN 'Carrier' WHEN 'B' THEN 'Weather' WHEN 'C' THEN 'Air traffic system' ELSE 'Security' END AS cause, COUNT(*) AS cancelled_flights FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE f.cancelled AND a.name IN (SELECT a2.name FROM flights f2 JOIN airlines a2 ON a2.code=f2.airline_code WHERE f2.cancelled GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 5) GROUP BY 1,2",
+  "accept": [
+   {
+    "marks": [
+     "bar"
+    ],
+    "channels": {
+     "x": "airline",
+     "y": "cancelled_flights",
+     "color": "cause"
+    },
+    "swap_xy": true
+   },
+   {
+    "marks": [
+     "bar"
+    ],
+    "channels": {
+     "x": "cancelled_flights",
+     "y": "cause",
+     "color": "airline"
+    },
+    "swap_xy": true
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "question": "How does the daily traffic of Delta, United and American compare?",
+  "sql": "SELECT f.flight_date, a.name AS airline, COUNT(*) AS flights FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name IN ('Delta Air Lines','United Airlines','American Airlines') GROUP BY 1,2 ORDER BY 1",
+  "accept": [
+   {
+    "marks": [
+     "line",
+     "area",
+     "bar"
+    ],
+    "channels": {
+     "x": "flight_date",
+     "y": "flights",
+     "color": "airline"
+    }
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "question": "What is the delay pattern across the week?",
+  "sql": "SELECT TRIM(TO_CHAR(flight_date,'Day')) AS weekday, ROUND(AVG(arr_delay_minutes),1) AS avg_arrival_delay FROM flights WHERE NOT cancelled GROUP BY 1",
+  "accept": [
+   {
+    "marks": [
+     "bar",
+     "line",
+     "point"
+    ],
+    "channels": {
+     "x": "weekday",
+     "y": "avg_arrival_delay"
+    },
+    "swap_xy": true
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "question": "Which departure states have the most late arrivals (over an hour)?",
+  "sql": "SELECT origin_state AS state, COUNT(*) AS late_flights FROM flights WHERE arr_delay_minutes > 60 GROUP BY 1 ORDER BY 2 DESC LIMIT 10",
+  "accept": [
+   {
+    "marks": [
+     "bar"
+    ],
+    "channels": {
+     "x": "state",
+     "y": "late_flights"
+    },
+    "swap_xy": true
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "question": "Did departure delays get better or worse during the month?",
+  "sql": "SELECT flight_date, ROUND(AVG(dep_delay_minutes),1) AS avg_departure_delay FROM flights WHERE NOT cancelled GROUP BY 1 ORDER BY 1",
+  "accept": [
+   {
+    "marks": [
+     "line",
+     "area",
+     "bar"
+    ],
+    "channels": {
+     "x": "flight_date",
+     "y": "avg_departure_delay"
+    }
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "question": "Show the cancellation rate of each airline as a bar chart",
+  "sql": "SELECT a.name AS airline, ROUND(100.0*AVG(f.cancelled::int),2) AS cancellation_rate FROM flights f JOIN airlines a ON a.code = f.airline_code GROUP BY 1 ORDER BY 2 DESC",
+  "accept": [
+   {
+    "marks": [
+     "bar"
+    ],
+    "channels": {
+     "x": "airline",
+     "y": "cancellation_rate"
+    },
+    "swap_xy": true
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "question": "Plot a line chart of daily cancelled flights",
+  "sql": "SELECT flight_date, COUNT(*) AS cancelled_flights FROM flights WHERE cancelled GROUP BY 1 ORDER BY 1",
+  "accept": [
+   {
+    "marks": [
+     "line"
+    ],
+    "channels": {
+     "x": "flight_date",
+     "y": "cancelled_flights"
+    }
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "question": "What does the distribution of arrival delays look like?",
+  "sql": "SELECT (FLOOR(arr_delay_minutes / 15.0) * 15)::int AS delay_bucket, COUNT(*) AS flights FROM flights WHERE arr_delay_minutes BETWEEN -60 AND 180 GROUP BY 1 ORDER BY 1",
+  "accept": [
+   {
+    "marks": [
+     "bar",
+     "area",
+     "line"
+    ],
+    "channels": {
+     "x": "delay_bucket",
+     "y": "flights"
+    }
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "question": "Quels sont les retards en pourcent de toutes les compagnies en fonction des jours ?",
+  "sql": "SELECT a.name, f.day_name, ROUND(100.0*AVG((f.arr_delay_minutes>=15)::int),1) AS value FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE NOT f.cancelled GROUP BY 1,2 ORDER BY 2,1",
+  "accept": [
+   {
+    "marks": [
+     "line"
+    ],
+    "channels": {
+     "x": "day_name",
+     "y": "value",
+     "color": "name"
+    }
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "question": "fais un graphique des compagnies les plus busy en fonction des jours de la semaine",
+  "sql": "SELECT a.name, f.day_name, COUNT(*) AS value FROM flights f JOIN airlines a ON a.code = f.airline_code  GROUP BY 1,2 ORDER BY 2,1",
+  "accept": [
+   {
+    "marks": [
+     "line"
+    ],
+    "channels": {
+     "x": "day_name",
+     "y": "value",
+     "color": "name"
+    }
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "question": "fais un camembert représentatif de la part de marché de toutes les compagnies en terme de nombre de vols",
+  "sql": "SELECT a.name, COUNT(*) AS flight_count FROM flights f JOIN airlines a ON a.code = f.airline_code GROUP BY 1 ORDER BY 2 DESC",
+  "accept": [
+   {
+    "marks": [
+     "arc"
+    ],
+    "channels": {
+     "theta": "flight_count",
+     "color": "name"
+    }
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "question": "camembert du nombre de vols par jour de la semaine",
+  "sql": "SELECT day_name, COUNT(*) AS flight_count FROM flights GROUP BY day_name",
+  "accept": [
+   {
+    "marks": [
+     "arc"
+    ],
+    "channels": {
+     "theta": "flight_count",
+     "color": "day_name"
+    }
+   }
+  ]
+ }
+]

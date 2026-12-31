@@ -1,0 +1,67 @@
+{
+ "model": "qwen2.5-coder:14b",
+ "label": "feedback_fix4",
+ "records": [
+  {
+   "id": 17,
+   "question": "Quels sont les retards en pourcent de toutes les compagnies en fonction des jours ?",
+   "attempts": 1,
+   "status": "wrong",
+   "reason": "mark ['bar'] not in ['line']",
+   "spec": {
+    "title": "Percentage of delays by airline per day",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "day_name",
+      "type": "nominal",
+      "title": "Day"
+     },
+     "y": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Percentage of delays"
+     },
+     "color": {
+      "field": "name",
+      "type": "nominal",
+      "title": "Airline",
+      "scale": {
+       "scheme": "category20"
+      }
+     }
+    }
+   },
+   "seconds": 7.1
+  },
+  {
+   "id": 18,
+   "question": "fais un graphique des compagnies les plus busy en fonction des jours de la semaine",
+   "attempts": 1,
+   "status": "wrong",
+   "reason": "mark ['bar'] not in ['line']",
+   "spec": {
+    "title": "Busiest Airlines by Day of the Week",
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "name",
+      "type": "nominal",
+      "title": "Airline"
+     },
+     "y": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Number of Flights"
+     },
+     "color": {
+      "field": "day_name",
+      "type": "nominal",
+      "title": "Day of the Week"
+     }
+    }
+   },
+   "seconds": 4.7
+  }
+ ]
+}

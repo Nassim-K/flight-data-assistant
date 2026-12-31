@@ -1,0 +1,246 @@
+[
+ {
+  "id": 101,
+  "lang": "en",
+  "difficulty": "medium",
+  "tags": [
+   "entity"
+  ],
+  "ordered": false,
+  "question": "How many flights left from Boston?",
+  "gold_sql": "SELECT COUNT(*) FROM flights WHERE origin = 'BOS'",
+  "alternatives": [
+   "SELECT COUNT(*) FROM flights WHERE origin = 'BOS' AND NOT cancelled"
+  ]
+ },
+ {
+  "id": 102,
+  "lang": "fr",
+  "difficulty": "medium",
+  "tags": [
+   "entity"
+  ],
+  "ordered": false,
+  "question": "Quel est le retard moyen au départ de Las Vegas ?",
+  "gold_sql": "SELECT ROUND(AVG(dep_delay_minutes), 1) FROM flights WHERE origin = 'LAS' AND NOT cancelled"
+ },
+ {
+  "id": 103,
+  "lang": "en",
+  "difficulty": "medium",
+  "tags": [
+   "entity"
+  ],
+  "ordered": false,
+  "question": "How many Spirit flights were cancelled?",
+  "gold_sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Spirit Airlines' AND f.cancelled"
+ },
+ {
+  "id": 104,
+  "lang": "fr",
+  "difficulty": "medium",
+  "tags": [
+   "entity"
+  ],
+  "ordered": false,
+  "question": "Combien de vols ont décollé de Miami vers Atlanta ?",
+  "gold_sql": "SELECT COUNT(*) FROM flights WHERE origin = 'MIA' AND dest = 'ATL'",
+  "alternatives": [
+   "SELECT COUNT(*) FROM flights WHERE origin = 'MIA' AND dest = 'ATL' AND NOT cancelled"
+  ]
+ },
+ {
+  "id": 105,
+  "lang": "en",
+  "difficulty": "medium",
+  "tags": [
+   "entity"
+  ],
+  "ordered": false,
+  "question": "What is the average arrival delay of JetBlue flights landing in Boston?",
+  "gold_sql": "SELECT ROUND(AVG(f.arr_delay_minutes), 1) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'JetBlue Airways' AND f.dest = 'BOS' AND NOT f.cancelled"
+ },
+ {
+  "id": 106,
+  "lang": "fr",
+  "difficulty": "medium",
+  "tags": [
+   "entity"
+  ],
+  "ordered": false,
+  "question": "Combien de vols Envoy sont partis de Dallas ?",
+  "gold_sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Envoy Air' AND f.origin IN ('DFW', 'DAL')",
+  "alternatives": [
+   "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Envoy Air' AND f.origin IN ('DFW', 'DAL') AND NOT f.cancelled",
+   "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Envoy Air' AND f.origin = 'DFW'",
+   "SELECT COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Envoy Air' AND f.origin = 'DFW' AND NOT f.cancelled"
+  ]
+ },
+ {
+  "id": 107,
+  "lang": "en",
+  "difficulty": "medium",
+  "tags": [
+   "entity"
+  ],
+  "ordered": false,
+  "question": "How many flights landed in Honolulu?",
+  "gold_sql": "SELECT COUNT(*) FROM flights WHERE dest = 'HNL'",
+  "alternatives": [
+   "SELECT COUNT(*) FROM flights WHERE dest = 'HNL' AND NOT cancelled"
+  ]
+ },
+ {
+  "id": 108,
+  "lang": "en",
+  "difficulty": "medium",
+  "tags": [
+   "entity"
+  ],
+  "ordered": false,
+  "question": "How many flights departed from Philadelpia?",
+  "gold_sql": "SELECT COUNT(*) FROM flights WHERE origin = 'PHL'",
+  "alternatives": [
+   "SELECT COUNT(*) FROM flights WHERE origin = 'PHL' AND NOT cancelled"
+  ]
+ },
+ {
+  "id": 109,
+  "lang": "en",
+  "difficulty": "medium",
+  "tags": [
+   "temporal"
+  ],
+  "ordered": false,
+  "question": "How many flights were cancelled on January 20?",
+  "gold_sql": "SELECT COUNT(*) FROM flights WHERE flight_date = '2025-01-20' AND cancelled"
+ },
+ {
+  "id": 110,
+  "lang": "fr",
+  "difficulty": "medium",
+  "tags": [
+   "temporal"
+  ],
+  "ordered": false,
+  "question": "Quel est le taux d'annulation le lundi ?",
+  "gold_sql": "SELECT ROUND(100.0 * AVG(cancelled::int), 2) FROM flights WHERE EXTRACT(dow FROM flight_date) = 1"
+ },
+ {
+  "id": 111,
+  "lang": "en",
+  "difficulty": "medium",
+  "tags": [
+   "temporal"
+  ],
+  "ordered": true,
+  "question": "Which day of the week has the most flights?",
+  "gold_sql": "SELECT TRIM(TO_CHAR(flight_date, 'Day')), COUNT(*) FROM flights GROUP BY 1 ORDER BY 2 DESC LIMIT 1"
+ },
+ {
+  "id": 112,
+  "lang": "fr",
+  "difficulty": "medium",
+  "tags": [
+   "temporal"
+  ],
+  "ordered": false,
+  "question": "Combien de vols étaient prévus entre 5h et 7h du matin ?",
+  "gold_sql": "SELECT COUNT(*) FROM flights WHERE scheduled_dep_time >= '05:00' AND scheduled_dep_time < '07:00'",
+  "alternatives": [
+   "SELECT COUNT(*) FROM flights WHERE scheduled_dep_time BETWEEN '05:00' AND '07:00'"
+  ]
+ },
+ {
+  "id": 113,
+  "lang": "en",
+  "difficulty": "medium",
+  "tags": [
+   "temporal"
+  ],
+  "ordered": false,
+  "question": "What was the average departure delay over the last 10 days of January?",
+  "gold_sql": "SELECT ROUND(AVG(dep_delay_minutes), 1) FROM flights WHERE flight_date >= '2025-01-22' AND NOT cancelled"
+ },
+ {
+  "id": 114,
+  "lang": "fr",
+  "difficulty": "medium",
+  "tags": [
+   "temporal"
+  ],
+  "ordered": true,
+  "question": "Quelle date a eu le plus grand nombre de vols ?",
+  "gold_sql": "SELECT flight_date, COUNT(*) FROM flights GROUP BY flight_date ORDER BY 2 DESC LIMIT 1"
+ },
+ {
+  "id": 115,
+  "lang": "en",
+  "difficulty": "medium",
+  "tags": [
+   "temporal"
+  ],
+  "ordered": false,
+  "question": "How many flights departed on weekdays before 8 AM?",
+  "gold_sql": "SELECT COUNT(*) FROM flights WHERE EXTRACT(dow FROM flight_date) BETWEEN 1 AND 5 AND scheduled_dep_time < '08:00'",
+  "alternatives": [
+   "SELECT COUNT(*) FROM flights WHERE EXTRACT(dow FROM flight_date) BETWEEN 1 AND 5 AND scheduled_dep_time < '08:00' AND NOT cancelled"
+  ]
+ },
+ {
+  "id": 116,
+  "lang": "fr",
+  "difficulty": "medium",
+  "tags": [
+   "temporal"
+  ],
+  "ordered": false,
+  "question": "Combien de vols ont eu lieu entre le 8 et le 14 janvier ?",
+  "gold_sql": "SELECT COUNT(*) FROM flights WHERE flight_date BETWEEN '2025-01-08' AND '2025-01-14'",
+  "alternatives": [
+   "SELECT COUNT(*) FROM flights WHERE flight_date BETWEEN '2025-01-08' AND '2025-01-14' AND NOT cancelled"
+  ]
+ },
+ {
+  "id": 117,
+  "lang": "en",
+  "difficulty": "hard",
+  "tags": [
+   "temporal"
+  ],
+  "ordered": true,
+  "question": "Which airline had the highest average arrival delay on Mondays?",
+  "gold_sql": "SELECT a.name, ROUND(AVG(f.arr_delay_minutes), 1) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE EXTRACT(dow FROM f.flight_date) = 1 AND NOT f.cancelled GROUP BY a.name ORDER BY 2 DESC LIMIT 1"
+ },
+ {
+  "id": 118,
+  "lang": "fr",
+  "difficulty": "hard",
+  "tags": [],
+  "ordered": true,
+  "question": "Parmi les aéroports de départ qui ont au moins 5000 vols, lequel a le plus de vols annulés ?",
+  "gold_sql": "SELECT ap.name, COUNT(*) FILTER (WHERE f.cancelled) FROM flights f JOIN airports ap ON ap.iata_code = f.origin GROUP BY ap.name HAVING COUNT(*) >= 5000 ORDER BY 2 DESC LIMIT 1"
+ },
+ {
+  "id": 119,
+  "lang": "en",
+  "difficulty": "hard",
+  "tags": [
+   "entity"
+  ],
+  "ordered": false,
+  "question": "What percentage of Delta flights from Atlanta were delayed?",
+  "gold_sql": "SELECT ROUND(100.0 * AVG((f.arr_delay_minutes >= 15)::int), 1) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE a.name = 'Delta Air Lines' AND f.origin = 'ATL' AND f.arr_delay_minutes IS NOT NULL"
+ },
+ {
+  "id": 120,
+  "lang": "fr",
+  "difficulty": "hard",
+  "tags": [
+   "temporal"
+  ],
+  "ordered": true,
+  "question": "Quelle compagnie a le plus de vols programmés entre minuit et 5h du matin ?",
+  "gold_sql": "SELECT a.name, COUNT(*) FROM flights f JOIN airlines a ON a.code = f.airline_code WHERE f.scheduled_dep_time < '05:00' GROUP BY a.name ORDER BY 2 DESC LIMIT 1"
+ }
+]

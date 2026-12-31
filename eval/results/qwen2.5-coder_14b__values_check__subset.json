@@ -1,0 +1,57 @@
+{
+ "model": "qwen2.5-coder:14b",
+ "label": "values_check",
+ "records": [
+  {
+   "id": 21,
+   "lang": "fr",
+   "difficulty": "hard",
+   "tags": [],
+   "question": "Quel jour de la semaine a le pire retard moyen à l'arrivée à Atlanta ?",
+   "sql": "SELECT day_name, ROUND(AVG(arr_delay_minutes), 1) AS avg_arrival_delay\nFROM flights WHERE dest = 'ATL' AND NOT cancelled\nGROUP BY day_name ORDER BY avg_arrival_delay DESC LIMIT 1;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 5.3
+  },
+  {
+   "id": 31,
+   "lang": "en",
+   "difficulty": "medium",
+   "tags": [
+    "entity"
+   ],
+   "question": "How many flights landed in Denver?",
+   "sql": "SELECT COUNT(*) AS flights_landed_in_denver\nFROM flights WHERE dest = 'DEN' AND NOT cancelled;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.6
+  },
+  {
+   "id": 36,
+   "lang": "en",
+   "difficulty": "medium",
+   "tags": [
+    "entity"
+   ],
+   "question": "How many flights departed from New York?",
+   "sql": "SELECT COUNT(*) AS flights_departed\nFROM flights WHERE origin IN ('JFK', 'LGA');",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 1.5
+  },
+  {
+   "id": 49,
+   "lang": "en",
+   "difficulty": "hard",
+   "tags": [
+    "temporal",
+    "entity"
+   ],
+   "question": "What is the busiest day of the week for departures from Denver?",
+   "sql": "SELECT day_name, COUNT(*) AS departure_count\nFROM flights WHERE origin = 'DEN' AND NOT cancelled\nGROUP BY day_name ORDER BY departure_count DESC LIMIT 1;",
+   "attempts": 1,
+   "status": "correct",
+   "seconds": 2.0
+  }
+ ]
+}

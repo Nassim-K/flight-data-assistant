@@ -1,0 +1,34 @@
+{
+ "model": "qwen2.5-coder:14b",
+ "label": "feedback_before",
+ "records": [
+  {
+   "id": 53,
+   "lang": "fr",
+   "difficulty": "medium",
+   "tags": [
+    "entity",
+    "feedback"
+   ],
+   "question": "Il y a-t-il plus de vols le matin ou l'après-midi à Dallas ?",
+   "sql": "SELECT \n    CASE \n        WHEN EXTRACT(HOUR FROM scheduled_dep_time) < 12 THEN 'Morning'\n        ELSE 'Afternoon'\n    END AS time_of_day,\n    COUNT(*) AS flight_count\nFROM flights\nWHERE origin IN ('DAL', 'DFW') AND NOT cancelled\nGROUP BY time_of_day\nORDER BY flight_count DESC\nLIMIT 1;",
+   "attempts": 1,
+   "status": "wrong",
+   "seconds": 5.9
+  },
+  {
+   "id": 54,
+   "lang": "fr",
+   "difficulty": "hard",
+   "tags": [
+    "feedback"
+   ],
+   "question": "Quelle est la route la plus populaire et celle la moins populaire ?",
+   "sql": "WITH route_counts AS (\n    SELECT origin, dest, COUNT(*) AS route_count\n    FROM flights WHERE NOT cancelled\n    GROUP BY origin, dest\n)\nSELECT origin, dest, route_count\nFROM route_counts\nORDER BY route_count DESC LIMIT 1\nUNION ALL\nSELECT origin, dest, route_count\nFROM route_counts\nORDER BY route_count ASC LIMIT 1;",
+   "attempts": 3,
+   "status": "error",
+   "error": "syntax error at or near \"UNION\"",
+   "seconds": 8.8
+  }
+ ]
+}
